@@ -187,6 +187,7 @@ export const galleryItems: GalleryItem[] = [
 			en: "CG — Aergia's Anger",
 		},
 		width: 1920,
+		credit: '@exprayzero, @StephenMarkson',
 		height: 1440,
 	},
 	{
@@ -249,6 +250,7 @@ export const galleryItems: GalleryItem[] = [
 			id: 'CG — Resolusi',
 			en: 'CG — Resolution',
 		},
+		credit: '@exprayzero',
 		width: 1920,
 		height: 1174,
 	},
