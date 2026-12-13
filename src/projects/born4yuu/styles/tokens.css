@@ -1,6 +1,6 @@
 /*
- * Layer 1: Raw palette swatches (sampled from the wireframe + night/sakura accents).
- * Components should NOT reference --palette-* directly; use the semantic tokens below.
+ * Layer 1: Raw palette swatches (ryokan timber, warm paper, night & sakura accents).
+ * Components should reference the semantic tokens below rather than raw palette values.
  */
 :root {
 	--palette-peach: #f2d8cc;
@@ -25,16 +25,15 @@
 	color-scheme: dark;
 
 	--bg-base: var(--palette-near-black);
-	--bg-hero-placeholder: #46343a;
+	--bg-hero: #46343a;
 	--bg-story: var(--palette-brown);
-	/* Continuous lower canvas (Characters -> CG Galleries -> OST -> CTA) */
+	/* Continuous lower canvas (Characters -> Staff -> CG Galleries -> OST -> CTA) */
 	--bg-section: var(--palette-plum);
 	--bg-surface-elevated: rgba(43, 37, 54, 0.36);
-	--bg-plum-accent: var(--palette-plum);
 	--bg-footer: var(--palette-night);
 	--bg-backdrop: rgba(34, 28, 44, 0.84);
 
-	/* Character modal card — warm dusty rose matching the sketch (6.9:1 text contrast with near-black) */
+	/* Character modal & Staff card — warm dusty rose (7.1:1 text contrast with near-black) */
 	--bg-modal-card: #dab2ac;
 	--text-on-modal: var(--palette-near-black);
 	--text-on-modal-muted: var(--palette-brown);
@@ -59,7 +58,6 @@
 	--text-accent: var(--palette-orange);
 	--text-on-section: var(--palette-peach);
 	--text-on-section-muted: var(--palette-tan);
-	--text-on-plum: var(--palette-peach);
 	--text-on-footer: var(--palette-peach);
 	--text-on-footer-muted: var(--palette-tan);
 
@@ -76,7 +74,6 @@
 	--header-pill-shadow: 0 12px 30px rgba(20, 14, 24, 0.38);
 	--header-drawer-bg: rgba(242, 216, 204, 0.97);
 	--header-badge-bg: var(--palette-orange);
-	--header-badge-fg: var(--palette-near-black);
 
 	/* Primary CTA (orange with near-black text = 4.5:1 pass in dark mode) */
 	--cta-bg: var(--palette-orange);
@@ -87,13 +84,7 @@
 	--hero-cta-text: var(--palette-near-black);
 	--hero-cta-glow: rgba(242, 106, 59, 0.48);
 
-	/* Decorative circle placeholders (ready to tint future SVG/PNG assets) */
-	--accent-highlight: var(--palette-pink-red);
-	--deco-sage: var(--palette-sage);
 	--deco-sakura: var(--palette-sakura);
-	--deco-ornament-primary: rgba(242, 216, 204, 0.28);
-	--deco-ornament-accent: rgba(242, 184, 198, 0.32);
-
 	--border-subtle: rgba(242, 216, 204, 0.22);
 
 	/* Layout & motion tokens */
@@ -112,12 +103,11 @@
 	color-scheme: light;
 
 	--bg-base: var(--palette-peach);
-	--bg-hero-placeholder: #7a5c63;
+	--bg-hero: #7a5c63;
 	--bg-story: var(--palette-tan);
-	/* Seamless light peach canvas across Characters -> Gallery -> OST -> CTA */
+	/* Seamless light peach canvas across Characters -> Staff -> Gallery -> OST -> CTA */
 	--bg-section: var(--palette-peach);
 	--bg-surface-elevated: rgba(112, 70, 80, 0.08);
-	--bg-plum-accent: var(--palette-plum);
 	--bg-footer: var(--palette-night);
 	--bg-backdrop: rgba(43, 37, 54, 0.76);
 
@@ -144,7 +134,6 @@
 	--text-accent: var(--palette-crimson);
 	--text-on-section: var(--palette-near-black);
 	--text-on-section-muted: var(--palette-brown);
-	--text-on-plum: var(--palette-peach);
 	--text-on-footer: var(--palette-peach);
 	--text-on-footer-muted: var(--palette-tan);
 
@@ -155,15 +144,11 @@
 	--header-pill-shadow: 0 10px 28px rgba(51, 44, 46, 0.22);
 	--header-drawer-bg: rgba(51, 44, 46, 0.97);
 	--header-badge-bg: var(--palette-rust);
-	--header-badge-fg: var(--palette-white);
 
 	/* Rust with white text = 5.3:1 pass in light mode */
 	--cta-bg: var(--palette-rust);
 	--cta-text: var(--palette-white);
 	--cta-glow: rgba(192, 62, 37, 0.28);
 
-	--accent-highlight: var(--palette-crimson);
-	--deco-ornament-primary: rgba(82, 54, 52, 0.2);
-	--deco-ornament-accent: rgba(112, 70, 80, 0.22);
 	--border-subtle: rgba(51, 44, 46, 0.2);
 }

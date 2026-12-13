@@ -146,22 +146,6 @@ const isExternal = (url: string) => url.startsWith('http');
 				</ul>
 			</div>
 		</div>
-
-		{
-			site.showTeamSection && (
-				<div class="footer-team">
-					<h3 class="footer-heading">{t(lang, 'footerTeamHeading')}</h3>
-					<dl class="team-grid">
-						{site.team.map((group) => (
-							<div class="team-item">
-								<dt>{pickText(group.role, lang)}</dt>
-								<dd>{group.members.join(', ')}</dd>
-							</div>
-						))}
-					</dl>
-				</div>
-			)
-		}
 	</div>
 </footer>
 
@@ -270,32 +254,6 @@ const isExternal = (url: string) => url.startsWith('http');
 	.licence-detail {
 		color: var(--text-on-footer-muted);
 		font-size: 0.86rem;
-	}
-
-	.footer-team {
-		margin-top: 2.5rem;
-		padding-top: 2rem;
-		border-top: 1px solid rgba(242, 216, 204, 0.14);
-	}
-
-	.team-grid {
-		display: grid;
-		gap: 1rem 2rem;
-		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-		margin: 0;
-	}
-
-	.team-item dt {
-		font-size: 0.85rem;
-		font-weight: 600;
-		color: var(--text-on-footer);
-		margin-bottom: 0.2rem;
-	}
-
-	.team-item dd {
-		margin: 0;
-		font-size: 0.88rem;
-		color: var(--text-on-footer-muted);
 	}
 
 	@media (min-width: 48rem) {

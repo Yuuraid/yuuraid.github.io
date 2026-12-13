@@ -276,13 +276,7 @@ const detailLookup = Object.fromEntries(
 				<span class="frame-corner corner-bl" aria-hidden="true"></span>
 				<span class="frame-corner corner-br" aria-hidden="true"></span>
 				<div class="modal-sheet-box" id="char-dialog-sheet">
-					<img class="modal-sheet-img" id="char-dialog-img" alt="" hidden />
-					<div class="sheet-placeholder" id="char-dialog-placeholder">
-						<span class="sheet-placeholder-name" id="char-dialog-placeholder-name"></span>
-						<span class="sheet-placeholder-note">
-							{t(lang, 'charactersSheetPlaceholder')}
-						</span>
-					</div>
+					<img class="modal-sheet-img" id="char-dialog-img" alt="" />
 				</div>
 			</div>
 
@@ -321,8 +315,6 @@ const detailLookup = Object.fromEntries(
 	const closeBtn = document.getElementById('char-dialog-close');
 	const sheetBox = document.getElementById('char-dialog-sheet');
 	const sheetImg = document.getElementById('char-dialog-img') as HTMLImageElement | null;
-	const sheetPlaceholder = document.getElementById('char-dialog-placeholder');
-	const sheetPlaceholderName = document.getElementById('char-dialog-placeholder-name');
 	const modalTeam = document.getElementById('char-dialog-team');
 	const modalName = document.getElementById('char-dialog-name');
 	const modalTitle = document.getElementById('char-dialog-title');
@@ -361,33 +353,21 @@ const detailLookup = Object.fromEntries(
 			modalTitle.hidden = !data.title;
 		}
 
-		if (sheetImg && sheetPlaceholder) {
-			if (data.showcaseSheet) {
-				sheetPlaceholder.hidden = true;
-				sheetImg.hidden = false;
-
-				if (isImageReady(data.showcaseSheet)) {
-					// Already decoded in cache — swap synchronously with zero flash
-					if (sheetBox) sheetBox.dataset.loading = 'false';
-					sheetImg.src = data.showcaseSheet;
-					sheetImg.alt = data.showcaseAlt;
-				} else {
-					// Hide previous character's bitmap cleanly while the new sheet decodes
-					if (sheetBox) sheetBox.dataset.loading = 'true';
-					sheetImg.alt = data.showcaseAlt;
-					void warmImage(data.showcaseSheet).then(() => {
-						if (token !== sheetLoadToken) return;
-						sheetImg.src = data.showcaseSheet;
-						if (sheetBox) sheetBox.dataset.loading = 'false';
-					});
-				}
-			} else {
+		if (sheetImg && data.showcaseSheet) {
+			if (isImageReady(data.showcaseSheet)) {
+				// Already decoded in cache — swap synchronously with zero flash
 				if (sheetBox) sheetBox.dataset.loading = 'false';
-				sheetImg.removeAttribute('src');
-				sheetImg.alt = '';
-				sheetImg.hidden = true;
-				sheetPlaceholder.hidden = false;
-				if (sheetPlaceholderName) sheetPlaceholderName.textContent = data.name;
+				sheetImg.src = data.showcaseSheet;
+				sheetImg.alt = data.showcaseAlt;
+			} else {
+				// Hide previous character's bitmap cleanly while the new sheet decodes
+				if (sheetBox) sheetBox.dataset.loading = 'true';
+				sheetImg.alt = data.showcaseAlt;
+				void warmImage(data.showcaseSheet).then(() => {
+					if (token !== sheetLoadToken) return;
+					sheetImg.src = data.showcaseSheet;
+					if (sheetBox) sheetBox.dataset.loading = 'false';
+				});
 			}
 		}
 
@@ -1015,34 +995,6 @@ const detailLookup = Object.fromEntries(
 
 	.modal-sheet-box[data-loading='true'] .modal-sheet-img {
 		opacity: 0;
-	}
-
-	.modal-sheet-img[hidden],
-	.sheet-placeholder[hidden] {
-		display: none;
-	}
-
-	.sheet-placeholder {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 1rem;
-		text-align: center;
-	}
-
-	.sheet-placeholder-name {
-		font-family: var(--font-display);
-		font-size: clamp(1.35rem, 2.8vw, 2rem);
-		font-weight: 700;
-		letter-spacing: 0.04em;
-	}
-
-	.sheet-placeholder-note {
-		font-size: 0.85rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		opacity: 0.78;
 	}
 
 	/* Name + Title footer below the 16:9 showcase image */

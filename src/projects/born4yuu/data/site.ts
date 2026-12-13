@@ -1,10 +1,5 @@
 import type { LocalizedText } from '../i18n/ui';
 
-export interface CreditEntry {
-	role: LocalizedText;
-	members: string[];
-}
-
 export interface LicenceEntry {
 	name: string;
 	detail: LocalizedText;
@@ -46,28 +41,6 @@ export const site = {
 		/** Optional closing dedication line shown in DownloadCta once finalized. */
 		dedication: null as LocalizedText | null,
 	},
-	/**
-	 * Flip to true once the team credits list is ready to display in the footer.
-	 */
-	showTeamSection: false,
-	team: [
-		{
-			role: { id: 'Cerita & Naskah', en: 'Story & Writing' },
-			members: ['TBD'],
-		},
-		{
-			role: { id: 'Ilustrasi & CG', en: 'Art & CG' },
-			members: ['TBD'],
-		},
-		{
-			role: { id: 'Musik & Audio', en: 'Music & Audio' },
-			members: ['TBD'],
-		},
-		{
-			role: { id: 'Pemrograman Ren\'Py', en: 'Ren\'Py Programming' },
-			members: ['TBD'],
-		},
-	] satisfies CreditEntry[],
 	licences: [
 		{
 			name: 'Shippori Mincho',

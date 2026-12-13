@@ -728,26 +728,9 @@ const formatCount = (idx: number) =>
 	}
 
 	.featured-img[hidden],
-	.featured-placeholder[hidden],
 	.lightbox-img[hidden],
-	.lightbox-placeholder[hidden],
 	.lightbox-original[hidden] {
 		display: none;
-	}
-
-	.featured-placeholder {
-		display: grid;
-		place-items: center;
-		width: 100%;
-		height: 100%;
-	}
-
-	.placeholder-tag {
-		font-family: var(--font-display);
-		font-size: clamp(1.35rem, 2.8vw, 2rem);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		opacity: 0.85;
 	}
 
 	.expand-badge {
@@ -1001,28 +984,6 @@ const formatCount = (idx: number) =>
 		height: 100%;
 		object-fit: contain;
 		display: block;
-	}
-
-	.lightbox-placeholder {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.35rem;
-		text-align: center;
-	}
-
-	.lightbox-placeholder-tag {
-		font-family: var(--font-display);
-		font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-	}
-
-	.lightbox-placeholder-size {
-		font-size: 0.82rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		opacity: 0.75;
 	}
 
 	.lightbox-footer {

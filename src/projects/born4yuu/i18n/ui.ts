@@ -54,7 +54,6 @@ export const ui = {
 		charactersSelectChar: 'Show character',
 		charactersViewSheet: 'View character sheet',
 		charactersCloseDialog: 'Close character sheet',
-		charactersSheetPlaceholder: '16:9 Character Showcase Sheet',
 		staffHeading: 'MAIN STAFF',
 		staffSubtitle: 'Born4Yuu Project Team',
 		castHeading: 'CAST',
@@ -87,7 +86,6 @@ export const ui = {
 		footerDiscord: 'Discord',
 		footerCommunity: 'Yuuraid Home',
 		footerCreditsHeading: 'Credits & Licences',
-		footerTeamHeading: 'Project Team',
 		footerFootnote: 'Made as a community gift for Yuura.',
 	},
 	id: {
@@ -116,7 +114,6 @@ export const ui = {
 		charactersSelectChar: 'Tampilkan karakter',
 		charactersViewSheet: 'Lihat kartu karakter',
 		charactersCloseDialog: 'Tutup kartu karakter',
-		charactersSheetPlaceholder: 'Kartu Karakter 16:9',
 		staffHeading: 'TIM PROYEK',
 		staffSubtitle: 'Main Staff Born4Yuu',
 		castHeading: 'PENGISI SUARA',
@@ -149,7 +146,6 @@ export const ui = {
 		footerDiscord: 'Discord',
 		footerCommunity: 'Beranda Yuuraid',
 		footerCreditsHeading: 'Kredit & Lisensi',
-		footerTeamHeading: 'Tim Proyek',
 		footerFootnote: 'Dibuat sebagai hadiah komunitas untuk Yuura.',
 	},
 } as const;
