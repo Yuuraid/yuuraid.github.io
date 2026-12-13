@@ -1,0 +1,158 @@
+---
+import Ornament from './Ornament.astro';
+import { story } from '../data/story';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const heading = story.heading[lang] ?? story.heading.en;
+const paragraphs = story.paragraphs[lang] ?? story.paragraphs.en;
+---
+
+<section class="story-section" id="story" aria-labelledby="story-heading">
+	<div class="story-frame">
+		{/* Left flank decor assets (4 spread markers) */}
+		<Ornament variant="petal1" size={44} rotate={-18} class="orn orn-l1" />
+		<Ornament variant="gear1" size={56} rotate={12} class="orn orn-l2" />
+		<Ornament variant="sakura2" size={104} rotate={-12} class="orn orn-l3" />
+		<Ornament variant="petal2" size={38} rotate={24} class="orn orn-l4" />
+
+		{/* Right flank decor assets (4 spread markers) */}
+		<Ornament variant="sakura1" size={88} rotate={14} class="orn orn-r1" />
+		<Ornament variant="petal2" size={36} rotate={-28} class="orn orn-r2" />
+		<Ornament variant="gear2" size={62} rotate={-15} class="orn orn-r3" />
+		<Ornament variant="sakura1" size={96} rotate={-10} class="orn orn-r4" />
+
+		<div class="story-content">
+			<h2 id="story-heading" class="story-heading">{heading}</h2>
+			<div class="story-body">
+				{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+		</div>
+	</div>
+
+	{/* Bottom gradient smoothly blending Story (--bg-story) into Characters (--bg-section) */}
+	<div class="story-fade" aria-hidden="true"></div>
+</section>
+
+<style>
+	.story-section {
+		position: relative;
+		background-color: var(--bg-story);
+		color: var(--text-primary);
+		overflow: hidden;
+		padding: clamp(4.5rem, 9vh, 7rem) 1.5rem clamp(9.5rem, 19vh, 14rem);
+	}
+
+	/* Wide outer frame so decorative assets sit spread out in the left/right margins */
+	.story-frame {
+		position: relative;
+		max-width: var(--shell-max);
+		margin: 0 auto;
+		padding: clamp(2rem, 5vw, 3.75rem) clamp(0.5rem, 4vw, 3rem);
+	}
+
+	.story-content {
+		position: relative;
+		z-index: 1;
+		max-width: var(--story-max);
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	.story-heading {
+		font-size: clamp(2.4rem, 4.8vw, 3.4rem);
+		margin-bottom: 2rem;
+		letter-spacing: 0.04em;
+	}
+
+	.story-body {
+		display: grid;
+		gap: 1.5rem;
+		font-size: clamp(1.08rem, 1.55vw, 1.26rem);
+		line-height: 1.85;
+	}
+
+	.story-body p {
+		margin: 0;
+	}
+
+	.story-fade {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 0;
+		height: clamp(7.5rem, 17vh, 12.5rem);
+		z-index: 1;
+		pointer-events: none;
+		background: linear-gradient(to bottom, transparent 0%, var(--bg-section) 100%);
+	}
+
+	/* Spread left & right flank placements */
+	.story-frame :global(.orn) {
+		position: absolute;
+		z-index: 0;
+		opacity: 0.55;
+	}
+
+	/* Left flank */
+	.story-frame :global(.orn-l1) {
+		top: 0.5rem;
+		left: 2%;
+	}
+
+	.story-frame :global(.orn-l2) {
+		top: 34%;
+		left: 8%;
+	}
+
+	.story-frame :global(.orn-l3) {
+		bottom: 14%;
+		left: 1%;
+	}
+
+	.story-frame :global(.orn-l4) {
+		bottom: -0.75rem;
+		left: 14%;
+	}
+
+	/* Right flank */
+	.story-frame :global(.orn-r1) {
+		top: 0;
+		right: 3%;
+	}
+
+	.story-frame :global(.orn-r2) {
+		top: 28%;
+		right: 12%;
+	}
+
+	.story-frame :global(.orn-r3) {
+		bottom: 30%;
+		right: 2%;
+	}
+
+	.story-frame :global(.orn-r4) {
+		bottom: -0.75rem;
+		right: 8%;
+	}
+
+	@media (max-width: 63.99rem) {
+		.story-frame :global(.orn) {
+			opacity: 0.35;
+		}
+
+		.story-frame :global(.orn-l2),
+		.story-frame :global(.orn-r2) {
+			display: none;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.story-frame :global(.orn) {
+			opacity: 0.85;
+		}
+	}
+</style>

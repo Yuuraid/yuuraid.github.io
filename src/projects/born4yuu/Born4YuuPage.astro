@@ -1,0 +1,127 @@
+---
+import './styles/tokens.css';
+import './styles/base.css';
+import Header from './components/Header.astro';
+import Hero from './components/Hero.astro';
+import Story from './components/Story.astro';
+import Characters from './components/Characters.astro';
+import Staff from './components/Staff.astro';
+import Gallery from './components/Gallery.astro';
+import Ost from './components/Ost.astro';
+import DownloadCta from './components/DownloadCta.astro';
+import Footer from './components/Footer.astro';
+import { site } from './data/site';
+import {
+	getAlternateLang,
+	getBorn4YuuUrl,
+	pickText,
+	t,
+	type Lang,
+} from './i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const altLang = getAlternateLang(lang);
+const description = pickText(site.metaDescription, lang);
+
+const canonicalUrl = new URL(getBorn4YuuUrl(lang), Astro.site ?? 'https://yuuraid.github.io').href;
+const idUrl = new URL(getBorn4YuuUrl('id'), Astro.site ?? 'https://yuuraid.github.io').href;
+const enUrl = new URL(getBorn4YuuUrl('en'), Astro.site ?? 'https://yuuraid.github.io').href;
+const ogImageUrl = new URL(site.media.ogImage, Astro.site ?? 'https://yuuraid.github.io').href;
+const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
+const ogAltLocale = altLang === 'id' ? 'id_ID' : 'en_US';
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href={site.media.favicon} />
+		<title>{t(lang, 'pageTitle')}</title>
+		<meta name="description" content={description} />
+
+		{/* Canonical and bilingual alternate links */}
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" hreflang="id" href={idUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="x-default" href={idUrl} />
+
+		{/* Open Graph tags baked into static HTML for social preview crawlers */}
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={site.title} />
+		<meta property="og:title" content={t(lang, 'pageTitle')} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={ogAltLocale} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={t(lang, 'pageTitle')} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		{/* Ryokan serif (Shippori Mincho) + clean body sans (Plus Jakarta Sans) */}
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap"
+		/>
+
+		{/* Runs synchronously before first paint to prevent light/dark flash */}
+		<script is:inline>
+			(() => {
+				const storageKey = 'born4yuu-theme';
+				let theme = null;
+				try {
+					const saved = localStorage.getItem(storageKey);
+					if (saved === 'light' || saved === 'dark') {
+						theme = saved;
+					}
+				} catch {
+					// Ignore storage errors (private mode / blocked storage)
+				}
+				if (!theme) {
+					theme = window.matchMedia('(prefers-color-scheme: light)').matches
+						? 'light'
+						: 'dark';
+				}
+				document.documentElement.dataset.theme = theme;
+			})();
+		</script>
+	</head>
+	<body id="top">
+		<a class="skip-link" href="#main-content">{t(lang, 'skipToContent')}</a>
+
+		<Header lang={lang} />
+
+		<main id="main-content">
+			<Hero lang={lang} />
+			<Story lang={lang} />
+
+			{/* Continuous lower canvas: Plum in dark mode, warm Peach in light mode; flat edge into Footer */}
+			<div class="lower-canvas">
+				<Characters lang={lang} />
+				<Staff lang={lang} />
+				<Gallery lang={lang} />
+				<Ost lang={lang} />
+				<DownloadCta lang={lang} />
+			</div>
+		</main>
+
+		<Footer lang={lang} />
+	</body>
+</html>
+
+<style>
+	.lower-canvas {
+		background-color: var(--bg-section);
+		color: var(--text-on-section);
+	}
+</style>

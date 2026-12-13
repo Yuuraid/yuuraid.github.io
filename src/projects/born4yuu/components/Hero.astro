@@ -1,0 +1,259 @@
+---
+import { site } from '../data/site';
+import { pickText, t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const taglineLines = pickText(site.tagline, lang).split('\n');
+---
+
+<section class="hero" aria-label={site.title}>
+	<div class="hero-media" aria-hidden="true">
+		<img
+			class="hero-bg"
+			src={site.media.hero}
+			alt={t(lang, 'heroArtAlt')}
+			width="1920"
+			height="1080"
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+		/>
+	</div>
+
+	{/* Left readability scrim + bottom fade matching the Story section background */}
+	<div class="hero-scrim" aria-hidden="true"></div>
+	<div class="hero-fade" aria-hidden="true"></div>
+
+	{/* Left-anchored cluster aligned with the left edge of the attached header */}
+	<div class="hero-outer">
+		<div class="hero-inner">
+			<div class="hero-cluster">
+				<img
+					class="hero-logo"
+					src={site.media.gameIcon}
+					alt={`${site.title} logo`}
+					width="256"
+					height="301"
+					loading="eager"
+					decoding="async"
+				/>
+
+				<div class="hero-text">
+					<h1 class="hero-title">{site.title}</h1>
+					<p class="hero-tagline">
+						{
+							taglineLines.map((line, idx) => (
+								<>
+									{idx > 0 && <br />}
+									{line}
+								</>
+							))
+						}
+					</p>
+					<div class="hero-actions">
+						<a class="hero-cta" href="#download">
+							{t(lang, 'downloadCta')}
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{/*
+	 * 1px marker placed just below the attached header height (~1-2 scroll ticks).
+	 * Once it scrolls above the viewport, Header.astro switches into its floating pill state.
+	 */}
+	<div id="hero-sentinel" class="hero-sentinel" aria-hidden="true"></div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: 100svh;
+		display: flex;
+		align-items: flex-end;
+		overflow: hidden;
+		background-color: var(--bg-hero);
+		color: #f2d8cc;
+	}
+
+	.hero-media {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+
+	.hero-bg {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 68% center;
+		display: block;
+	}
+
+	/* Soft dark scrim behind the left/bottom text cluster so typography reads clearly over the CG */
+	.hero-scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		background: linear-gradient(
+			to top,
+			rgba(28, 20, 26, 0.72) 0%,
+			rgba(28, 20, 26, 0.32) 48%,
+			transparent 82%
+		);
+	}
+
+	/* Bottom fade into Story's theme-aware background color (--bg-story) */
+	.hero-fade {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 0;
+		height: clamp(6rem, 15vh, 10rem);
+		z-index: 2;
+		pointer-events: none;
+		background: linear-gradient(to bottom, transparent 0%, var(--bg-story) 100%);
+	}
+
+	/* Matches Header.astro's outer padding (1rem) + inner max-width (--shell-max) & padding (0.75rem) */
+	.hero-outer {
+		position: relative;
+		z-index: 3;
+		width: 100%;
+		padding-inline: 1rem;
+	}
+
+	.hero-inner {
+		width: 100%;
+		max-width: var(--shell-max);
+		margin: 0 auto;
+		padding: 7rem 0.75rem 6.5rem;
+	}
+
+	.hero-cluster {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+		max-width: 42rem;
+	}
+
+	.hero-logo {
+		width: clamp(5.75rem, 15vw, 7.5rem);
+		height: auto;
+		object-fit: contain;
+		flex-shrink: 0;
+		filter: drop-shadow(0 10px 24px rgba(18, 12, 22, 0.55));
+	}
+
+	.hero-text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.7rem;
+	}
+
+	.hero-title {
+		margin: 0;
+		font-size: clamp(2.85rem, 6.4vw, 4.75rem);
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		color: #f2d8cc;
+		text-shadow: 0 2px 20px rgba(20, 14, 24, 0.55);
+	}
+
+	.hero-tagline {
+		margin: 0;
+		max-width: 54ch;
+		font-size: clamp(1.06rem, 1.65vw, 1.26rem);
+		line-height: 1.55;
+		color: rgba(242, 216, 204, 0.94);
+		text-shadow: 0 1px 12px rgba(20, 14, 24, 0.5);
+	}
+
+	.hero-actions {
+		margin-top: 0.65rem;
+	}
+
+	.hero-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.85rem 2.1rem;
+		border-radius: 0.6rem;
+		background-color: var(--hero-cta-bg);
+		color: var(--hero-cta-text);
+		font-weight: 700;
+		font-size: 1.08rem;
+		text-decoration: none;
+		box-shadow: 0 0 28px var(--hero-cta-glow);
+		transition: transform 160ms ease, filter 160ms ease;
+	}
+
+	.hero-cta:hover,
+	.hero-cta:focus-visible {
+		filter: brightness(1.06);
+		transform: translateY(-1px);
+	}
+
+	/* Triggers floating pill right after the attached header height scrolls away */
+	.hero-sentinel {
+		position: absolute;
+		inset-block-start: 5.25rem;
+		inset-inline: 0;
+		height: 1px;
+		pointer-events: none;
+	}
+
+	@media (min-width: 48rem) {
+		.hero {
+			align-items: center;
+		}
+
+		.hero-bg {
+			object-position: center center;
+		}
+
+		.hero-scrim {
+			background: linear-gradient(
+				90deg,
+				rgba(28, 20, 26, 0.64) 0%,
+				rgba(28, 20, 26, 0.28) 40%,
+				transparent 70%
+			);
+		}
+
+		.hero-inner {
+			padding: 6.5rem 0.75rem 7.5rem;
+		}
+
+		/* Side-by-side logo + stacked title/tagline/CTA matching the sketch */
+		.hero-cluster {
+			flex-direction: row;
+			align-items: center;
+			gap: 1.9rem;
+			max-width: 48rem;
+		}
+
+		.hero-logo {
+			width: 9rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-cta {
+			transition: none;
+		}
+
+		.hero-cta:hover,
+		.hero-cta:focus-visible {
+			transform: none;
+		}
+	}
+</style>

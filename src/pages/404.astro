@@ -1,0 +1,140 @@
+---
+import '../projects/born4yuu/styles/tokens.css';
+import '../projects/born4yuu/styles/base.css';
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href="/assets/icon.png" />
+		<title>404 — Halaman Tidak Ditemukan | Yuuraid</title>
+		<meta name="robots" content="noindex" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+		/>
+		<script is:inline>
+			(() => {
+				const storageKey = 'born4yuu-theme';
+				let theme = null;
+				try {
+					const saved = localStorage.getItem(storageKey);
+					if (saved === 'light' || saved === 'dark') theme = saved;
+				} catch {
+					// Ignore storage errors
+				}
+				if (!theme) {
+					theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+				}
+				document.documentElement.dataset.theme = theme;
+			})();
+		</script>
+	</head>
+	<body>
+		<main class="not-found">
+			<div class="nf-card">
+				<p class="nf-code">404</p>
+				<h1 class="nf-title">Halaman tidak ditemukan</h1>
+				<p class="nf-copy">
+					Tautan yang kamu tuju tidak tersedia atau sudah dipindahkan.<br />
+					<span class="nf-en">The page you are looking for could not be found.</span>
+				</p>
+				<div class="nf-actions">
+					<a class="nf-primary" href="/projects/born4yuu/">Born4Yuu (ID)</a>
+					<a class="nf-secondary" href="/projects/born4yuu/en/">Born4Yuu (EN)</a>
+					<a class="nf-secondary" href="/socials/">Socials</a>
+					<a class="nf-secondary" href="/">Yuuraid Home</a>
+				</div>
+			</div>
+		</main>
+	</body>
+</html>
+
+<style>
+	.not-found {
+		min-height: 100svh;
+		display: grid;
+		place-items: center;
+		padding: 2rem 1.5rem;
+		background-color: var(--bg-story);
+		color: var(--text-primary);
+	}
+
+	.nf-card {
+		max-width: 36rem;
+		width: 100%;
+		text-align: center;
+		padding: clamp(2rem, 5vw, 3.25rem);
+		border-radius: 1.5rem;
+		background-color: var(--bg-surface-elevated);
+		border: 1px solid var(--border-subtle);
+	}
+
+	.nf-code {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(3.5rem, 10vw, 5.5rem);
+		font-weight: 700;
+		line-height: 1;
+		color: var(--text-accent);
+	}
+
+	.nf-title {
+		margin: 0.75rem 0 0;
+		font-size: clamp(1.5rem, 3.5vw, 2rem);
+	}
+
+	.nf-copy {
+		margin: 1rem auto 0;
+		max-width: 40ch;
+		color: var(--text-muted);
+		font-size: 0.98rem;
+		line-height: 1.7;
+	}
+
+	.nf-en {
+		display: inline-block;
+		margin-top: 0.25rem;
+		font-size: 0.9rem;
+		opacity: 0.85;
+	}
+
+	.nf-actions {
+		margin-top: 2rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+	}
+
+	.nf-primary,
+	.nf-secondary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.7rem 1.35rem;
+		border-radius: 0.55rem;
+		font-weight: 700;
+		font-size: 0.92rem;
+		text-decoration: none;
+	}
+
+	.nf-primary {
+		background-color: var(--cta-bg);
+		color: var(--cta-text);
+	}
+
+	.nf-secondary {
+		border: 1px solid var(--border-subtle);
+		color: var(--text-primary);
+	}
+
+	.nf-secondary:hover,
+	.nf-secondary:focus-visible {
+		border-color: var(--text-accent);
+	}
+</style>

@@ -1,0 +1,44 @@
+---
+export type DecorVariant =
+	| 'gear1'
+	| 'gear2'
+	| 'petal1'
+	| 'petal2'
+	| 'sakura1'
+	| 'sakura2';
+
+interface Props {
+	variant?: DecorVariant;
+	size?: number;
+	rotate?: number;
+	class?: string;
+}
+
+const { variant = 'petal1', size = 56, rotate = 0, class: className = '' } = Astro.props;
+const src = `/projects/born4yuu/media/decor/${variant}.webp`;
+---
+
+<img
+	src={src}
+	alt=""
+	width={size}
+	height={size}
+	loading="lazy"
+	decoding="async"
+	aria-hidden="true"
+	class:list={['ornament-asset', className]}
+	style={`--orn-size: ${size}px; --orn-rotate: ${rotate}deg;`}
+/>
+
+<style>
+	.ornament-asset {
+		display: block;
+		width: var(--orn-size);
+		height: var(--orn-size);
+		object-fit: contain;
+		pointer-events: none;
+		user-select: none;
+		transform: rotate(var(--orn-rotate));
+		filter: drop-shadow(0 6px 14px rgba(24, 14, 22, 0.22));
+	}
+</style>

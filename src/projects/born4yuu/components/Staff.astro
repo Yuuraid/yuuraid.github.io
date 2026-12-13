@@ -1,0 +1,432 @@
+---
+import Ornament from './Ornament.astro';
+import { castEntries, specialThanks, staffEntries } from '../data/staff';
+import { pickText, t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="staff-section" id="staff" aria-labelledby="staff-heading">
+	<div class="staff-stage">
+		{/* Corner decor assets framing the ryokan timber board */}
+		<Ornament variant="sakura2" size={102} rotate={-16} class="staff-orn orn-tl" />
+		<Ornament variant="gear1" size={70} rotate={18} class="staff-orn orn-tr" />
+		<Ornament variant="gear2" size={62} rotate={-22} class="staff-orn orn-bl" />
+		<Ornament variant="sakura1" size={96} rotate={12} class="staff-orn orn-br" />
+
+		<div class="staff-inner">
+			{/* Ryokan timber frame: overhanging top/bottom beams + solid vertical wood pillars + brass joinery pins */}
+			<div class="ryokan-frame">
+				<div class="wood-beam beam-top" aria-hidden="true">
+					<span class="kugikakushi pin-left">
+						<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+							<path d="M8 1.2L14.8 8L8 14.8L1.2 8Z" opacity="0.9" />
+							<circle cx="8" cy="8" r="2.2" fill="var(--wood-pillar-dark)" />
+						</svg>
+					</span>
+					<span class="kugikakushi pin-right">
+						<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+							<path d="M8 1.2L14.8 8L8 14.8L1.2 8Z" opacity="0.9" />
+							<circle cx="8" cy="8" r="2.2" fill="var(--wood-pillar-dark)" />
+						</svg>
+					</span>
+				</div>
+
+				<div class="ryokan-body">
+					<div class="wood-pillar pillar-left" aria-hidden="true"></div>
+
+					<div class="staff-card">
+						<header class="staff-header">
+							<h2 id="staff-heading" class="staff-heading">
+								{t(lang, 'staffHeading')}
+							</h2>
+							<p class="staff-subtitle">{t(lang, 'staffSubtitle')}</p>
+						</header>
+
+						<dl class="staff-grid">
+							{
+								staffEntries.map((entry) => (
+									<div class:list={['staff-entry', entry.wide && 'is-wide']}>
+										<dt class="staff-role">{pickText(entry.role, lang)}</dt>
+										<dd class="staff-members">
+											{entry.members.join(' ・ ')}
+										</dd>
+										{entry.note && (
+											<dd class="staff-note">({pickText(entry.note, lang)})</dd>
+										)}
+									</div>
+								))
+							}
+						</dl>
+
+						<div class="wood-divider" aria-hidden="true">
+							<span class="divider-line"></span>
+							<svg class="divider-knot" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+								<path d="M10 2L18 10L10 18L2 10Z" />
+							</svg>
+							<span class="divider-line"></span>
+						</div>
+
+						<div class="cast-block" aria-labelledby="cast-heading">
+							<header class="cast-header">
+								<h3 id="cast-heading" class="cast-heading">
+									{t(lang, 'castHeading')}
+								</h3>
+								<p class="staff-subtitle">{t(lang, 'castSubtitle')}</p>
+							</header>
+
+							<dl class="cast-grid">
+								{
+									castEntries.map((entry) => (
+										<div class="cast-entry">
+											<dt class="staff-role">{entry.character}</dt>
+											<dd class="cast-va">{entry.va}</dd>
+										</div>
+									))
+								}
+							</dl>
+						</div>
+
+						<div class="thanks-block">
+							<p class="staff-role thanks-label">{t(lang, 'specialThanksHeading')}</p>
+							<p class="thanks-names">{specialThanks.join(' ・ ')}</p>
+						</div>
+					</div>
+
+					<div class="wood-pillar pillar-right" aria-hidden="true"></div>
+				</div>
+
+				<div class="wood-beam beam-bottom" aria-hidden="true">
+					<span class="kugikakushi pin-left">
+						<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+							<path d="M8 1.2L14.8 8L8 14.8L1.2 8Z" opacity="0.9" />
+							<circle cx="8" cy="8" r="2.2" fill="var(--wood-pillar-dark)" />
+						</svg>
+					</span>
+					<span class="kugikakushi pin-right">
+						<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+							<path d="M8 1.2L14.8 8L8 14.8L1.2 8Z" opacity="0.9" />
+							<circle cx="8" cy="8" r="2.2" fill="var(--wood-pillar-dark)" />
+						</svg>
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.staff-section {
+		position: relative;
+		padding: clamp(4rem, 8vh, 6rem) 1.5rem;
+		overflow: hidden;
+	}
+
+	.staff-stage {
+		position: relative;
+		max-width: var(--shell-max);
+		margin: 0 auto;
+	}
+
+	.staff-inner {
+		position: relative;
+		z-index: 1;
+		max-width: min(var(--content-max), 72rem);
+		margin: 0 auto;
+	}
+
+	/* Architectural ryokan timber frame (overhanging nageshi beams + solid hashira pillars) */
+	.ryokan-frame {
+		--pillar-w: 12px;
+		--beam-h: 16px;
+		--overhang: 0.65rem;
+		position: relative;
+		filter: drop-shadow(0 22px 44px var(--wood-shadow));
+	}
+
+	.wood-beam {
+		position: relative;
+		z-index: 2;
+		height: var(--beam-h);
+		margin-inline: calc(var(--overhang) * -1);
+		border-radius: 3px;
+		background: linear-gradient(
+			to bottom,
+			var(--wood-pillar-light) 0%,
+			var(--wood-pillar-main) 28%,
+			var(--wood-pillar-dark) 100%
+		);
+		border-top: 1px solid rgba(242, 216, 204, 0.22);
+		border-bottom: 1px solid rgba(20, 12, 16, 0.55);
+	}
+
+	.beam-top {
+		box-shadow: 0 5px 12px rgba(20, 12, 16, 0.32);
+	}
+
+	.beam-bottom {
+		box-shadow: 0 -3px 10px rgba(20, 12, 16, 0.22);
+	}
+
+	.kugikakushi {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--wood-trim);
+		opacity: 0.85;
+	}
+
+	.pin-left {
+		left: calc(var(--overhang) + var(--pillar-w) / 2 - 7px);
+	}
+
+	.pin-right {
+		right: calc(var(--overhang) + var(--pillar-w) / 2 - 7px);
+	}
+
+	.ryokan-body {
+		display: grid;
+		grid-template-columns: var(--pillar-w) minmax(0, 1fr) var(--pillar-w);
+		align-items: stretch;
+	}
+
+	.wood-pillar {
+		position: relative;
+		background: linear-gradient(
+			to right,
+			var(--wood-pillar-dark) 0%,
+			var(--wood-pillar-main) 32%,
+			var(--wood-pillar-light) 74%,
+			var(--wood-pillar-dark) 100%
+		);
+	}
+
+	.pillar-left {
+		border-right: 1px solid rgba(242, 216, 204, 0.16);
+	}
+
+	.pillar-right {
+		border-left: 1px solid rgba(242, 216, 204, 0.16);
+		background: linear-gradient(
+			to left,
+			var(--wood-pillar-dark) 0%,
+			var(--wood-pillar-main) 32%,
+			var(--wood-pillar-light) 74%,
+			var(--wood-pillar-dark) 100%
+		);
+	}
+
+	.staff-card {
+		background-color: var(--bg-modal-card);
+		color: var(--text-on-modal);
+		padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.35rem, 5vw, 4rem);
+		text-align: center;
+		box-shadow: inset 0 0 0 1px var(--modal-frame-border);
+	}
+
+	.staff-header {
+		margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+	}
+
+	.staff-heading,
+	.cast-heading {
+		margin: 0;
+		font-size: clamp(2.25rem, 4.6vw, 3.35rem);
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		color: var(--palette-crimson);
+	}
+
+	.staff-subtitle {
+		margin: 0.45rem 0 0;
+		font-size: 0.96rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		color: var(--text-on-modal-muted);
+	}
+
+	.staff-grid {
+		margin: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: clamp(1.65rem, 3.2vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
+		align-items: start;
+	}
+
+	.staff-entry,
+	.cast-entry {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
+	}
+
+	/* Uses --text-on-modal-muted (#523634) for >= 5.6:1 WCAG AA contrast on both dark & light cards */
+	.staff-role {
+		font-size: 0.86rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: var(--text-on-modal-muted);
+	}
+
+	.staff-members {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.12rem, 1.85vw, 1.38rem);
+		font-weight: 700;
+		line-height: 1.55;
+		color: var(--text-on-modal);
+		max-width: 52ch;
+	}
+
+	.staff-note {
+		margin: 0.1rem 0 0;
+		font-size: 0.85rem;
+		color: var(--text-on-modal-muted);
+	}
+
+	.wood-divider {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.85rem;
+		margin: clamp(2.75rem, 5.5vw, 4rem) auto;
+		max-width: 34rem;
+		color: var(--wood-pillar-main);
+	}
+
+	.divider-line {
+		flex: 1 1 auto;
+		height: 2px;
+		background: linear-gradient(
+			to right,
+			transparent,
+			var(--modal-frame-border) 25%,
+			var(--wood-pillar-main) 50%,
+			var(--modal-frame-border) 75%,
+			transparent
+		);
+	}
+
+	.divider-knot {
+		flex: 0 0 auto;
+		opacity: 0.72;
+	}
+
+	.cast-block {
+		margin-top: 0;
+	}
+
+	.cast-header {
+		margin-bottom: clamp(2rem, 4.5vw, 3rem);
+	}
+
+	.cast-grid {
+		margin: 0 auto;
+		max-width: 56rem;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(1.4rem, 3vw, 2.15rem) clamp(1rem, 2.5vw, 2rem);
+	}
+
+	.cast-va {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.15rem, 1.9vw, 1.42rem);
+		font-weight: 700;
+		color: var(--text-on-modal);
+	}
+
+	.thanks-block {
+		margin-top: clamp(2.75rem, 5vw, 3.75rem);
+		padding-top: clamp(2rem, 4vw, 2.75rem);
+		border-top: 1px solid var(--modal-frame-border);
+	}
+
+	.thanks-label {
+		margin: 0 0 0.5rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+	}
+
+	.thanks-names {
+		margin: 0 auto;
+		max-width: 48ch;
+		font-family: var(--font-display);
+		font-size: clamp(1.05rem, 1.65vw, 1.25rem);
+		font-weight: 600;
+		line-height: 1.7;
+		color: var(--text-on-modal);
+	}
+
+	.staff-stage :global(.staff-orn) {
+		position: absolute;
+		z-index: 0;
+		opacity: 0.55;
+	}
+
+	.staff-stage :global(.orn-tl) {
+		top: -0.75rem;
+		left: 1.5%;
+	}
+
+	.staff-stage :global(.orn-tr) {
+		top: 0.5rem;
+		right: 2%;
+	}
+
+	.staff-stage :global(.orn-bl) {
+		bottom: -0.5rem;
+		left: 2.5%;
+	}
+
+	.staff-stage :global(.orn-br) {
+		bottom: -0.75rem;
+		right: 1.5%;
+	}
+
+	@media (min-width: 40rem) {
+		.ryokan-frame {
+			--pillar-w: 22px;
+			--beam-h: 22px;
+			--overhang: 1.15rem;
+		}
+
+		.staff-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.staff-entry.is-wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 56rem) {
+		.staff-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.cast-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 63.99rem) {
+		.staff-stage :global(.staff-orn) {
+			opacity: 0.35;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.staff-stage :global(.staff-orn) {
+			opacity: 0.85;
+		}
+	}
+</style>

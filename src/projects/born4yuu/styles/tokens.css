@@ -1,0 +1,154 @@
+/*
+ * Layer 1: Raw palette swatches (ryokan timber, warm paper, night & sakura accents).
+ * Components should reference the semantic tokens below rather than raw palette values.
+ */
+:root {
+	--palette-peach: #f2d8cc;
+	--palette-tan: #d6b69e;
+	--palette-near-black: #332c2e;
+	--palette-brown: #523634;
+	--palette-plum: #704650;
+	--palette-rust: #c03e25;
+	--palette-crimson: #991f22;
+	--palette-orange: #f26a3b;
+	--palette-pink-red: #ff3b55;
+	--palette-sage: #819373;
+	--palette-night: #2b2536;
+	--palette-sakura: #f2b8c6;
+	--palette-white: #ffffff;
+
+	/* Typography tokens (Shippori Mincho covers Latin + Japanese kana/kanji for future JP) */
+	--font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+	--font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	/* Layer 2: Semantic tokens — Dark theme (default, ryokan at night) */
+	color-scheme: dark;
+
+	--bg-base: var(--palette-near-black);
+	--bg-hero: #46343a;
+	--bg-story: var(--palette-brown);
+	/* Continuous lower canvas (Characters -> Staff -> CG Galleries -> OST -> CTA) */
+	--bg-section: var(--palette-plum);
+	--bg-surface-elevated: rgba(43, 37, 54, 0.36);
+	--bg-footer: var(--palette-night);
+	--bg-backdrop: rgba(34, 28, 44, 0.84);
+
+	/* Character modal & Staff card — warm dusty rose (7.1:1 text contrast with near-black) */
+	--bg-modal-card: #dab2ac;
+	--text-on-modal: var(--palette-near-black);
+	--text-on-modal-muted: var(--palette-brown);
+	--modal-frame-border: rgba(82, 54, 52, 0.42);
+	--modal-frame-corner: var(--palette-plum);
+	--modal-pill-bg: rgba(82, 54, 52, 0.14);
+
+	/* Character bubble controls */
+	--bubble-ring: rgba(242, 216, 204, 0.86);
+	--bubble-ring-hover: var(--palette-orange);
+	--bubble-extra-border: rgba(242, 216, 204, 0.25);
+
+	/* Ryokan cedar wood accents (Staff pillars & OST display platform) */
+	--wood-pillar-main: #4b302e;
+	--wood-pillar-dark: #301d1c;
+	--wood-pillar-light: #6c4742;
+	--wood-trim: var(--palette-tan);
+	--wood-shadow: rgba(16, 10, 18, 0.48);
+
+	--text-primary: var(--palette-peach);
+	--text-muted: var(--palette-tan);
+	--text-accent: var(--palette-orange);
+	--text-on-section: var(--palette-peach);
+	--text-on-section-muted: var(--palette-tan);
+	--text-on-footer: var(--palette-peach);
+	--text-on-footer-muted: var(--palette-tan);
+
+	/* Header: transparent dark scrim over hero -> high-contrast light pill after scrolling */
+	--header-over-hero-text: var(--palette-peach);
+	--header-over-hero-scrim: linear-gradient(
+		to bottom,
+		rgba(43, 37, 54, 0.62),
+		rgba(43, 37, 54, 0)
+	);
+	--header-pill-bg: rgba(242, 216, 204, 0.94);
+	--header-pill-text: var(--palette-near-black);
+	--header-pill-border: rgba(51, 44, 46, 0.16);
+	--header-pill-shadow: 0 12px 30px rgba(20, 14, 24, 0.38);
+	--header-drawer-bg: rgba(242, 216, 204, 0.97);
+	--header-badge-bg: var(--palette-orange);
+
+	/* Primary CTA (orange with near-black text = 4.5:1 pass in dark mode) */
+	--cta-bg: var(--palette-orange);
+	--cta-text: var(--palette-near-black);
+	--cta-glow: rgba(242, 106, 59, 0.44);
+	/* Hero CTA stays consistent over the hero CG in both themes */
+	--hero-cta-bg: var(--palette-orange);
+	--hero-cta-text: var(--palette-near-black);
+	--hero-cta-glow: rgba(242, 106, 59, 0.48);
+
+	--deco-sakura: var(--palette-sakura);
+	--border-subtle: rgba(242, 216, 204, 0.22);
+
+	/* Layout & motion tokens */
+	--shell-max: 92rem;
+	--header-pill-max: 82rem;
+	--content-max: 80rem;
+	--story-max: 52rem;
+	--header-clearance: 6rem;
+	--radius-pill: 999px;
+	--radius-card: 0.9rem;
+	--ease-shell: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Layer 2: Semantic tokens — Light theme (daytime ryokan palette) */
+:root[data-theme='light'] {
+	color-scheme: light;
+
+	--bg-base: var(--palette-peach);
+	--bg-hero: #7a5c63;
+	--bg-story: var(--palette-tan);
+	/* Seamless light peach canvas across Characters -> Staff -> Gallery -> OST -> CTA */
+	--bg-section: var(--palette-peach);
+	--bg-surface-elevated: rgba(112, 70, 80, 0.08);
+	--bg-footer: var(--palette-night);
+	--bg-backdrop: rgba(43, 37, 54, 0.76);
+
+	/* Warm paper card with crimson/plum border framing in light mode */
+	--bg-modal-card: #f7e6de;
+	--text-on-modal: var(--palette-near-black);
+	--text-on-modal-muted: var(--palette-brown);
+	--modal-frame-border: rgba(112, 70, 80, 0.38);
+	--modal-frame-corner: var(--palette-crimson);
+	--modal-pill-bg: rgba(112, 70, 80, 0.12);
+
+	--bubble-ring: var(--palette-plum);
+	--bubble-ring-hover: var(--palette-rust);
+	--bubble-extra-border: rgba(82, 54, 52, 0.25);
+
+	--wood-pillar-main: #5c3b36;
+	--wood-pillar-dark: #3d2522;
+	--wood-pillar-light: #7c544d;
+	--wood-trim: #e2c5ae;
+	--wood-shadow: rgba(51, 44, 46, 0.28);
+
+	--text-primary: var(--palette-near-black);
+	--text-muted: var(--palette-brown);
+	--text-accent: var(--palette-crimson);
+	--text-on-section: var(--palette-near-black);
+	--text-on-section-muted: var(--palette-brown);
+	--text-on-footer: var(--palette-peach);
+	--text-on-footer-muted: var(--palette-tan);
+
+	/* Inverted dark pill over light sections for the same visual pop */
+	--header-pill-bg: rgba(51, 44, 46, 0.93);
+	--header-pill-text: var(--palette-peach);
+	--header-pill-border: rgba(242, 216, 204, 0.18);
+	--header-pill-shadow: 0 10px 28px rgba(51, 44, 46, 0.22);
+	--header-drawer-bg: rgba(51, 44, 46, 0.97);
+	--header-badge-bg: var(--palette-rust);
+
+	/* Rust with white text = 5.3:1 pass in light mode */
+	--cta-bg: var(--palette-rust);
+	--cta-text: var(--palette-white);
+	--cta-glow: rgba(192, 62, 37, 0.28);
+
+	--border-subtle: rgba(51, 44, 46, 0.2);
+}

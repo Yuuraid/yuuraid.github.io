@@ -1,0 +1,1184 @@
+---
+import Ornament from './Ornament.astro';
+import { teams } from '../data/teams';
+import { characters } from '../data/characters';
+import { pickText, t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const teamGroups = teams.map((team) => {
+	const members = characters
+		.filter((c) => c.team === team.id)
+		.map((c) => ({
+			...c,
+			resolvedTitle: c.title ? pickText(c.title, lang) : '',
+		}));
+	return {
+		id: team.id,
+		name: pickText(team.name, lang),
+		members,
+	};
+});
+
+// Pre-resolve active-language modal data only for clickable characters (landscape showcase card + name/title).
+const detailLookup = Object.fromEntries(
+	characters
+		.filter((c) => c.detail)
+		.map((c) => {
+			const team = teams.find((tm) => tm.id === c.team);
+			return [
+				c.id,
+				{
+					id: c.id,
+					name: c.name,
+					teamName: team ? pickText(team.name, lang) : '',
+					title: c.title ? pickText(c.title, lang) : '',
+					showcaseSheet: c.showcaseSheet ?? '',
+					showcaseAlt: c.showcaseAlt ? pickText(c.showcaseAlt, lang) : c.name,
+				},
+			];
+		})
+);
+---
+
+<section
+	class="characters-section"
+	id="characters"
+	aria-labelledby="characters-heading"
+>
+	<div class="characters-stage">
+		{/* Spread decor assets across outer and open constellation pockets (8 total) */}
+		<Ornament variant="sakura1" size={84} rotate={-12} class="char-orn orn-tl" />
+		<Ornament variant="gear2" size={66} rotate={20} class="char-orn orn-ul" />
+		<Ornament variant="petal1" size={44} rotate={-26} class="char-orn orn-ml" />
+		<Ornament variant="sakura2" size={102} rotate={12} class="char-orn orn-bl" />
+
+		<Ornament variant="petal2" size={44} rotate={18} class="char-orn orn-tr" />
+		<Ornament variant="gear1" size={68} rotate={-18} class="char-orn orn-mr" />
+		<Ornament variant="petal1" size={40} rotate={34} class="char-orn orn-mid" />
+		<Ornament variant="sakura1" size={92} rotate={-14} class="char-orn orn-br" />
+
+		<div class="characters-inner">
+			<header class="characters-header">
+				<h2 id="characters-heading" class="characters-heading">
+					{t(lang, 'charactersHeading')}
+				</h2>
+				<p class="characters-hint">{t(lang, 'charactersHint')}</p>
+			</header>
+
+			{/* 3 circles simultaneously — each circle represents one character group and shows one character at a time */}
+			<div class="groups-constellation">
+				{
+					teamGroups.map((group, groupIdx) => {
+						const firstMember = group.members[0];
+						const multi = group.members.length > 1;
+						return (
+							<article
+								class="group-carousel"
+								data-group-slot={groupIdx}
+								data-group-id={group.id}
+								data-clickable={firstMember?.detail ? 'true' : 'false'}
+								aria-label={group.name}
+							>
+								<p class="group-badge">{group.name}</p>
+
+								<div class="circle-controls">
+									<button
+										type="button"
+										class="circle-arrow"
+										data-action="prev"
+										aria-label={`${group.name} — ${t(lang, 'charactersPrevChar')}`}
+										disabled={!multi}
+									>
+										<svg
+											viewBox="0 0 24 24"
+											width="20"
+											height="20"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2.2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M15 18l-6-6 6-6" />
+										</svg>
+									</button>
+
+									<div class="circle-ring">
+										<div
+											class="circle-track"
+											role="region"
+											aria-roledescription="carousel"
+											aria-label={group.name}
+										>
+											{group.members.map((member, memberIdx) => {
+												const isFirst = memberIdx === 0;
+												const commonAttrs = {
+													'data-slide-index': memberIdx,
+													'data-char-name': member.name,
+													'data-char-title': member.resolvedTitle,
+													'data-char-detail': member.detail ? 'true' : 'false',
+													'aria-hidden': isFirst ? 'false' : 'true',
+												};
+												return member.detail ? (
+													<button
+														type="button"
+														class="circle-slide is-clickable"
+														data-char-id={member.id}
+														tabindex={isFirst ? 0 : -1}
+														aria-label={`${member.name} — ${t(lang, 'charactersViewSheet')}`}
+														{...commonAttrs}
+													>
+														<img
+															class="char-sprite"
+															src={member.sprite}
+															alt=""
+															width="640"
+															height="640"
+															loading="lazy"
+															decoding="async"
+														/>
+													</button>
+												) : (
+													<div
+														class="circle-slide is-extra"
+														{...commonAttrs}
+													>
+														<img
+															class="char-sprite"
+															src={member.sprite}
+															alt={member.name}
+															width="640"
+															height="640"
+															loading="lazy"
+															decoding="async"
+														/>
+													</div>
+												);
+											})}
+										</div>
+									</div>
+
+									<button
+										type="button"
+										class="circle-arrow"
+										data-action="next"
+										aria-label={`${group.name} — ${t(lang, 'charactersNextChar')}`}
+										disabled={!multi}
+									>
+										<svg
+											viewBox="0 0 24 24"
+											width="20"
+											height="20"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2.2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M9 18l6-6-6-6" />
+										</svg>
+									</button>
+								</div>
+
+								<div class="circle-caption" aria-live="polite">
+									<p class="char-name" data-role="active-name">
+										{firstMember?.name ?? ''}
+									</p>
+									<p
+										class="char-title"
+										data-role="active-title"
+										data-empty={!firstMember?.resolvedTitle ? 'true' : 'false'}
+										aria-hidden={!firstMember?.resolvedTitle ? 'true' : 'false'}
+									>
+										{firstMember?.resolvedTitle || '\u00A0'}
+									</p>
+								</div>
+
+								{multi && (
+									<div class="group-meta">
+										<div class="group-dots" role="group" aria-label={group.name}>
+											{group.members.map((member, memberIdx) => (
+												<button
+													type="button"
+													class="group-dot"
+													data-goto-index={memberIdx}
+													aria-label={`${t(lang, 'charactersSelectChar')} ${memberIdx + 1}: ${member.name}`}
+													aria-pressed={memberIdx === 0 ? 'true' : 'false'}
+												>
+													<span class="dot-pill" aria-hidden="true" />
+												</button>
+											))}
+										</div>
+										<span class="group-counter" data-role="counter" aria-hidden="true">
+											1 / {group.members.length}
+										</span>
+									</div>
+								)}
+							</article>
+						);
+					})
+				}
+			</div>
+		</div>
+	</div>
+
+	{/* Native <dialog> popup: larger window holding a full 16:9 landscape showcase sheet + name & title below */}
+	<dialog
+		class="char-dialog"
+		id="char-dialog"
+		aria-labelledby="char-dialog-name"
+	>
+		<div class="modal-card">
+			<div class="modal-topbar">
+				<p class="modal-team" id="char-dialog-team"></p>
+				<button
+					type="button"
+					class="modal-close"
+					id="char-dialog-close"
+					aria-label={t(lang, 'charactersCloseDialog')}
+				>
+					<svg
+						viewBox="0 0 24 24"
+						width="20"
+						height="20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2.2"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<path d="M6 6l12 12M18 6l-12 12" />
+					</svg>
+				</button>
+			</div>
+
+			{/* Full landscape (16:9) character showcase image inside decorative border frame */}
+			<div class="modal-sheet-frame">
+				{/* Image-border corner decor: 2x gear1 + gear2 + sakura1 at top-left, flipped sakura2 at bottom-right */}
+				<div class="modal-decor-tl" aria-hidden="true">
+					<Ornament variant="gear1" size={112} rotate={-14} class="mdec-gear1" />
+					<Ornament variant="gear2" size={74} rotate={22} class="mdec-gear2" />
+					<Ornament variant="sakura1" size={106} rotate={-10} class="mdec-sakura1" />
+				</div>
+				<div class="modal-decor-br" aria-hidden="true">
+					<Ornament variant="sakura2" size={78} rotate={64} class="mdec-sakura2" />
+				</div>
+
+				<span class="frame-corner corner-tl" aria-hidden="true"></span>
+				<span class="frame-corner corner-tr" aria-hidden="true"></span>
+				<span class="frame-corner corner-bl" aria-hidden="true"></span>
+				<span class="frame-corner corner-br" aria-hidden="true"></span>
+				<div class="modal-sheet-box" id="char-dialog-sheet">
+					<img class="modal-sheet-img" id="char-dialog-img" alt="" />
+				</div>
+			</div>
+
+			{/* Only character name & title below the showcase image (description lives inside the sheet graphic) */}
+			<div class="modal-footer">
+				<h3 class="modal-name" id="char-dialog-name"></h3>
+				<p class="modal-title" id="char-dialog-title"></p>
+			</div>
+		</div>
+	</dialog>
+
+	<script
+		type="application/json"
+		id="born4yuu-char-data"
+		set:html={JSON.stringify(detailLookup)}
+	/>
+</section>
+
+<script>
+	import { isImageReady, warmImage } from '../lib/imageCache';
+
+	interface CharacterDetail {
+		id: string;
+		name: string;
+		teamName: string;
+		title: string;
+		showcaseSheet: string;
+		showcaseAlt: string;
+	}
+
+	const prefersReducedMotion = () =>
+		window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	const section = document.getElementById('characters');
+	const dialog = document.getElementById('char-dialog') as HTMLDialogElement | null;
+	const closeBtn = document.getElementById('char-dialog-close');
+	const sheetBox = document.getElementById('char-dialog-sheet');
+	const sheetImg = document.getElementById('char-dialog-img') as HTMLImageElement | null;
+	const modalTeam = document.getElementById('char-dialog-team');
+	const modalName = document.getElementById('char-dialog-name');
+	const modalTitle = document.getElementById('char-dialog-title');
+	const dataScript = document.getElementById('born4yuu-char-data');
+
+	let charMap: Record<string, CharacterDetail> = {};
+	if (dataScript?.textContent) {
+		try {
+			charMap = JSON.parse(dataScript.textContent);
+		} catch {
+			charMap = {};
+		}
+	}
+
+	let sectionNear = false;
+	let sheetLoadToken = 0;
+	let lastTrigger: HTMLElement | null = null;
+
+	const warmCharacterSheet = (charId: string | undefined) => {
+		if (!charId) return;
+		const sheet = charMap[charId]?.showcaseSheet;
+		if (sheet) void warmImage(sheet);
+	};
+
+	const openCharacter = (charId: string, trigger: HTMLElement) => {
+		const data = charMap[charId];
+		if (!dialog || !data) return;
+
+		lastTrigger = trigger;
+		const token = ++sheetLoadToken;
+
+		if (modalTeam) modalTeam.textContent = data.teamName;
+		if (modalName) modalName.textContent = data.name;
+		if (modalTitle) {
+			modalTitle.textContent = data.title;
+			modalTitle.hidden = !data.title;
+		}
+
+		if (sheetImg && data.showcaseSheet) {
+			if (isImageReady(data.showcaseSheet)) {
+				// Already decoded in cache — swap synchronously with zero flash
+				if (sheetBox) sheetBox.dataset.loading = 'false';
+				sheetImg.src = data.showcaseSheet;
+				sheetImg.alt = data.showcaseAlt;
+			} else {
+				// Hide previous character's bitmap cleanly while the new sheet decodes
+				if (sheetBox) sheetBox.dataset.loading = 'true';
+				sheetImg.alt = data.showcaseAlt;
+				void warmImage(data.showcaseSheet).then(() => {
+					if (token !== sheetLoadToken) return;
+					sheetImg.src = data.showcaseSheet;
+					if (sheetBox) sheetBox.dataset.loading = 'false';
+				});
+			}
+		}
+
+		dialog.showModal();
+	};
+
+	const warmVisibleActiveSheets = () => {
+		document.querySelectorAll<HTMLElement>('#characters .group-carousel').forEach((groupEl) => {
+			const activeBtn = groupEl.querySelector<HTMLButtonElement>(
+				'.circle-slide.is-clickable[aria-hidden="false"]'
+			);
+			warmCharacterSheet(activeBtn?.dataset.charId);
+		});
+	};
+
+	if (section) {
+		const proximityObserver = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					sectionNear = true;
+					warmVisibleActiveSheets();
+					proximityObserver.disconnect();
+				}
+			},
+			{ rootMargin: '250px 0px' }
+		);
+		proximityObserver.observe(section);
+	}
+
+	// Wire each of the 3 group circles independently (arrows wrap around + touch/trackpad scroll-snap)
+	document.querySelectorAll<HTMLElement>('#characters .group-carousel').forEach((groupEl) => {
+		const track = groupEl.querySelector<HTMLElement>('.circle-track');
+		const slides = Array.from(groupEl.querySelectorAll<HTMLElement>('.circle-slide'));
+		const prevBtn = groupEl.querySelector<HTMLButtonElement>('[data-action="prev"]');
+		const nextBtn = groupEl.querySelector<HTMLButtonElement>('[data-action="next"]');
+		const dots = Array.from(groupEl.querySelectorAll<HTMLButtonElement>('.group-dot'));
+		const nameEl = groupEl.querySelector<HTMLElement>('[data-role="active-name"]');
+		const titleEl = groupEl.querySelector<HTMLElement>('[data-role="active-title"]');
+		const counterEl = groupEl.querySelector<HTMLElement>('[data-role="counter"]');
+
+		if (!track || slides.length === 0) return;
+
+		let activeIndex = 0;
+
+		const syncGroupUi = (index: number) => {
+			const total = slides.length;
+			activeIndex = ((index % total) + total) % total;
+			const activeSlide = slides[activeIndex];
+			if (!activeSlide) return;
+
+			const isClickable = activeSlide.dataset.charDetail === 'true';
+			groupEl.dataset.clickable = isClickable ? 'true' : 'false';
+
+			if (nameEl) nameEl.textContent = activeSlide.dataset.charName ?? '';
+			if (titleEl) {
+				const titleText = activeSlide.dataset.charTitle ?? '';
+				titleEl.textContent = titleText || '\u00A0';
+				titleEl.dataset.empty = titleText ? 'false' : 'true';
+				titleEl.setAttribute('aria-hidden', titleText ? 'false' : 'true');
+			}
+			if (counterEl) {
+				counterEl.textContent = `${activeIndex + 1} / ${total}`;
+			}
+
+			dots.forEach((dot, idx) => {
+				dot.setAttribute('aria-pressed', String(idx === activeIndex));
+			});
+
+			const hadSlideFocus = slides.includes(document.activeElement as HTMLElement);
+			slides.forEach((slide, idx) => {
+				const isActive = idx === activeIndex;
+				slide.setAttribute('aria-hidden', String(!isActive));
+				if (slide.tagName === 'BUTTON') {
+					slide.tabIndex = isActive ? 0 : -1;
+				}
+			});
+
+			if (hadSlideFocus) {
+				if (activeSlide.tagName === 'BUTTON') {
+					activeSlide.focus({ preventScroll: true });
+				} else {
+					nextBtn?.focus({ preventScroll: true });
+				}
+			}
+
+			if (sectionNear && activeSlide.dataset.charId) {
+				warmCharacterSheet(activeSlide.dataset.charId);
+			}
+		};
+
+		const goToSlide = (targetIndex: number) => {
+			const total = slides.length;
+			const wrapped = ((targetIndex % total) + total) % total;
+			const target = slides[wrapped];
+			if (!target) return;
+
+			const isAdjacent = Math.abs(wrapped - activeIndex) === 1;
+			track.scrollTo({
+				left: target.offsetLeft,
+				behavior: prefersReducedMotion() || !isAdjacent ? 'auto' : 'smooth',
+			});
+			syncGroupUi(wrapped);
+		};
+
+		// Keep caption, ring state, and dots synced when user swipes directly on the circle
+		const slideObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+						const idx = Number((entry.target as HTMLElement).dataset.slideIndex);
+						if (!Number.isNaN(idx) && idx !== activeIndex) {
+							syncGroupUi(idx);
+						}
+					}
+				}
+			},
+			{ root: track, threshold: 0.6 }
+		);
+
+		slides.forEach((slide) => slideObserver.observe(slide));
+
+		prevBtn?.addEventListener('click', () => goToSlide(activeIndex - 1));
+		nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1));
+
+		dots.forEach((dot) => {
+			dot.addEventListener('click', () => {
+				const idx = Number(dot.dataset.gotoIndex);
+				if (!Number.isNaN(idx)) goToSlide(idx);
+			});
+		});
+
+		// Left/Right keyboard arrows cycle whichever group currently holds focus
+		groupEl.addEventListener('keydown', (event) => {
+			if (dialog?.open || slides.length <= 1) return;
+			if (event.key === 'ArrowLeft') {
+				event.preventDefault();
+				goToSlide(activeIndex - 1);
+			} else if (event.key === 'ArrowRight') {
+				event.preventDefault();
+				goToSlide(activeIndex + 1);
+			}
+		});
+
+		// Clickable character slides inside this circle prefetch on intent and open the landscape modal
+		slides.forEach((slide) => {
+			if (slide.tagName !== 'BUTTON') return;
+			const id = slide.dataset.charId;
+			slide.addEventListener('pointerenter', () => warmCharacterSheet(id), { passive: true });
+			slide.addEventListener('focus', () => warmCharacterSheet(id));
+			slide.addEventListener('click', () => {
+				if (id) openCharacter(id, slide);
+			});
+		});
+	});
+
+	closeBtn?.addEventListener('click', () => dialog?.close());
+
+	// Click on the dimmed backdrop outside .modal-card closes the dialog
+	dialog?.addEventListener('click', (event) => {
+		if (event.target === dialog) {
+			dialog.close();
+		}
+	});
+
+	dialog?.addEventListener('close', () => {
+		sheetLoadToken += 1;
+		lastTrigger?.focus();
+	});
+</script>
+
+<style>
+	.characters-section {
+		position: relative;
+		padding: clamp(4.5rem, 9vh, 6.5rem) 1.5rem;
+		overflow: hidden;
+	}
+
+	.characters-stage {
+		position: relative;
+		max-width: var(--shell-max);
+		margin: 0 auto;
+	}
+
+	.characters-inner {
+		position: relative;
+		z-index: 1;
+		max-width: var(--content-max);
+		margin: 0 auto;
+	}
+
+	.characters-header {
+		text-align: center;
+		margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+	}
+
+	.characters-heading {
+		font-size: clamp(2.4rem, 4.8vw, 3.4rem);
+		margin-bottom: 0.85rem;
+		letter-spacing: 0.04em;
+	}
+
+	.characters-hint {
+		margin: 0 auto;
+		max-width: 56ch;
+		font-size: 1.02rem;
+		color: var(--text-on-section-muted);
+	}
+
+	/* Mobile: single vertical stack; Desktop (>= 52rem): open 3-circle constellation aligned to --content-max */
+	.groups-constellation {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: clamp(2.75rem, 6vw, 4rem);
+		justify-items: center;
+		width: 100%;
+	}
+
+	.group-carousel {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+		width: min(100%, 30rem);
+	}
+
+	.group-badge {
+		margin: 0;
+		max-width: 24rem;
+		padding: 0.34rem 1.15rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--bg-surface-elevated);
+		border: 1px solid var(--border-subtle);
+		font-family: var(--font-display);
+		font-size: 1.05rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+	}
+
+	.circle-controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: clamp(0.75rem, 2vw, 1.25rem);
+	}
+
+	.circle-arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 50%;
+		border: 1px solid var(--border-subtle);
+		background-color: var(--bg-surface-elevated);
+		color: var(--text-on-section);
+		cursor: pointer;
+		transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+	}
+
+	.circle-arrow:hover:not(:disabled),
+	.circle-arrow:focus-visible:not(:disabled) {
+		border-color: var(--text-accent);
+		background-color: color-mix(in srgb, currentColor 14%, transparent);
+	}
+
+	.circle-arrow:disabled {
+		opacity: 0.28;
+		cursor: not-allowed;
+	}
+
+	/* Transparent circle with thin stroke (no solid fill) framing the PNG sprite prominently */
+	.circle-ring {
+		position: relative;
+		width: clamp(13.5rem, 58vw, 18rem);
+		height: clamp(13.5rem, 58vw, 18rem);
+		border-radius: 50%;
+		overflow: hidden;
+		background: transparent;
+		border: 1.5px solid var(--bubble-ring);
+		transition: transform 180ms var(--ease-shell), border-color 180ms ease;
+	}
+
+	.group-carousel[data-clickable='false'] .circle-ring {
+		border: 1.5px dashed var(--bubble-extra-border);
+		opacity: 0.85;
+	}
+
+	.group-carousel[data-clickable='true'] .circle-ring:hover,
+	.group-carousel[data-clickable='true'] .circle-ring:focus-within {
+		transform: translateY(-3px);
+		border-color: var(--bubble-ring-hover);
+	}
+
+	.group-carousel[data-clickable='true'] .circle-ring:hover .char-sprite,
+	.group-carousel[data-clickable='true'] .circle-ring:focus-within .char-sprite {
+		transform: scale(1.035);
+	}
+
+	.circle-track {
+		display: flex;
+		width: 100%;
+		height: 100%;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+
+	.circle-track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.circle-slide {
+		flex: 0 0 100%;
+		width: 100%;
+		height: 100%;
+		scroll-snap-align: center;
+		scroll-snap-stop: always;
+		display: grid;
+		place-items: end center;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		overflow: hidden;
+	}
+
+	.circle-slide.is-clickable {
+		cursor: pointer;
+	}
+
+	.circle-slide.is-extra {
+		cursor: default;
+	}
+
+	.circle-slide.is-clickable:focus-visible {
+		outline: 2px solid var(--bubble-ring-hover);
+		outline-offset: -4px;
+		border-radius: 50%;
+	}
+
+	.char-sprite {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		object-position: bottom center;
+		display: block;
+		filter: drop-shadow(0 8px 18px rgba(20, 12, 22, 0.28));
+		transition: transform 180ms var(--ease-shell);
+	}
+
+	/* Fixed caption height so dots & counter never shift upward when a character has no title */
+	.circle-caption {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		width: 100%;
+		max-width: 26rem;
+		min-height: 3.75rem;
+	}
+
+	.char-name {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.38rem;
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: 0.02em;
+	}
+
+	.char-title {
+		margin: 0.22rem 0 0;
+		font-size: 0.98rem;
+		line-height: 1.45;
+		min-height: 1.45em;
+		color: var(--text-on-section-muted);
+	}
+
+	.char-title[data-empty='true'] {
+		visibility: hidden;
+	}
+
+	.group-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: -0.15rem;
+	}
+
+	.group-dots {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+	}
+
+	.group-dot {
+		padding: 0.35rem 0.22rem;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.dot-pill {
+		display: block;
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--text-on-section);
+		opacity: 0.34;
+		transition: width 180ms var(--ease-shell), opacity 160ms ease, background-color 160ms ease;
+	}
+
+	.group-dot[aria-pressed='true'] .dot-pill {
+		width: 1.85rem;
+		opacity: 1;
+		background-color: var(--text-accent);
+	}
+
+	.group-counter {
+		font-size: 0.88rem;
+		color: var(--text-on-section-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Native <dialog> popup — larger landscape showcase window */
+	.char-dialog {
+		margin: auto;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		max-width: calc(100vw - 1.5rem);
+		width: 100%;
+		overflow: visible;
+	}
+
+	.char-dialog::backdrop {
+		background-color: var(--bg-backdrop);
+		backdrop-filter: blur(5px);
+		-webkit-backdrop-filter: blur(5px);
+	}
+
+	.char-dialog[open] .modal-card {
+		animation: modal-pop 220ms var(--ease-shell);
+	}
+
+	@keyframes modal-pop {
+		from {
+			opacity: 0;
+			transform: translateY(10px) scale(0.97);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+	}
+
+	.modal-card {
+		position: relative;
+		overflow: visible;
+		background-color: var(--bg-modal-card);
+		color: var(--text-on-modal);
+		border-radius: 1.25rem;
+		padding: clamp(1rem, 2.4vw, 1.65rem);
+		box-shadow: 0 24px 64px rgba(14, 10, 20, 0.56);
+		border: 1px solid var(--modal-frame-border);
+	}
+
+	/* Image-border corner accents: 2x gear1+gear2+sakura1 top-left, vertically flipped sakura2 bottom-right */
+	.modal-decor-tl,
+	.modal-decor-br {
+		position: absolute;
+		pointer-events: none;
+		z-index: 3;
+	}
+
+	.modal-decor-tl {
+		top: -2.45rem;
+		left: -2.25rem;
+		width: 9.8rem;
+		height: 8.8rem;
+	}
+
+	.modal-decor-tl :global(.mdec-gear1) {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	.modal-decor-tl :global(.mdec-gear2) {
+		position: absolute;
+		top: 4.1rem;
+		left: 0.35rem;
+	}
+
+	.modal-decor-tl :global(.mdec-sakura1) {
+		position: absolute;
+		top: 0.45rem;
+		left: 2.55rem;
+	}
+
+	.modal-decor-br {
+		bottom: -0.85rem;
+		right: .2rem;
+		transform: scaleY(-1);
+	}
+
+	.modal-topbar {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-left: clamp(4.5rem, 8.5vw, 6.5rem);
+		margin-bottom: 0.75rem;
+	}
+
+	.modal-team {
+		margin: 0;
+		padding: 0.22rem 0.8rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--modal-pill-bg);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--text-on-modal-muted);
+	}
+
+	.modal-close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.35rem;
+		height: 2.35rem;
+		border-radius: 50%;
+		border: 1px solid var(--modal-frame-border);
+		background-color: var(--modal-pill-bg);
+		color: var(--text-on-modal);
+		cursor: pointer;
+		transition: background-color 160ms ease;
+	}
+
+	.modal-close:hover,
+	.modal-close:focus-visible {
+		background-color: color-mix(in srgb, var(--text-on-modal) 16%, transparent);
+	}
+
+	/* Full 16:9 landscape showcase image inside double-line + corner-bracket decorative frame */
+	.modal-sheet-frame {
+		position: relative;
+		padding: clamp(0.45rem, 1.2vw, 0.75rem);
+		border: 1px solid var(--modal-frame-border);
+		border-radius: 0.75rem;
+		background-color: rgba(255, 255, 255, 0.14);
+	}
+
+	.frame-corner {
+		position: absolute;
+		width: 1.1rem;
+		height: 1.1rem;
+		border-color: var(--modal-frame-corner);
+		border-style: solid;
+		border-width: 0;
+		pointer-events: none;
+	}
+
+	.corner-tl {
+		top: -2px;
+		left: -2px;
+		border-top-width: 3px;
+		border-left-width: 3px;
+		border-top-left-radius: 0.5rem;
+	}
+
+	.corner-tr {
+		top: -2px;
+		right: -2px;
+		border-top-width: 3px;
+		border-right-width: 3px;
+		border-top-right-radius: 0.5rem;
+	}
+
+	.corner-bl {
+		bottom: -2px;
+		left: -2px;
+		border-bottom-width: 3px;
+		border-left-width: 3px;
+		border-bottom-left-radius: 0.5rem;
+	}
+
+	.corner-br {
+		bottom: -2px;
+		right: -2px;
+		border-bottom-width: 3px;
+		border-right-width: 3px;
+		border-bottom-right-radius: 0.5rem;
+	}
+
+	.modal-sheet-box {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border-radius: 0.45rem;
+		border: 1px solid var(--modal-frame-border);
+		background-color: var(--sheet-tone, #704650);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		color: #f2d8cc;
+	}
+
+	.modal-sheet-img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+		opacity: 1;
+		transition: opacity 150ms ease;
+	}
+
+	.modal-sheet-box[data-loading='true'] .modal-sheet-img {
+		opacity: 0;
+	}
+
+	/* Name + Title footer below the 16:9 showcase image */
+	.modal-footer {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.35rem 1.25rem;
+		margin-top: 0.9rem;
+		padding-inline: 0.25rem clamp(2.75rem, 5vw, 4.25rem);
+	}
+
+	.modal-name {
+		margin: 0;
+		font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+		color: var(--text-on-modal);
+	}
+
+	.modal-title {
+		margin: 0;
+		font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+		font-weight: 600;
+		color: var(--text-on-modal-muted);
+	}
+
+	/* Spread decor markers in outer margins and open constellation pockets */
+	.characters-stage :global(.char-orn) {
+		position: absolute;
+		z-index: 0;
+		opacity: 0.55;
+	}
+
+	.characters-stage :global(.orn-tl) {
+		top: 0;
+		left: 1.5%;
+	}
+
+	.characters-stage :global(.orn-ul) {
+		top: 17%;
+		left: 16%;
+	}
+
+	.characters-stage :global(.orn-ml) {
+		top: 52%;
+		left: 1%;
+	}
+
+	.characters-stage :global(.orn-bl) {
+		bottom: 4%;
+		left: 8%;
+	}
+
+	.characters-stage :global(.orn-tr) {
+		top: 1.5rem;
+		right: 2%;
+	}
+
+	.characters-stage :global(.orn-mr) {
+		top: 46%;
+		right: 1.5%;
+	}
+
+	.characters-stage :global(.orn-mid) {
+		top: 48%;
+		left: 47%;
+	}
+
+	.characters-stage :global(.orn-br) {
+		bottom: -0.75rem;
+		right: 1.5%;
+	}
+
+	/* Larger desktop modal, capped proportionally by viewport height so the 16:9 sheet stays unclipped */
+	@media (min-width: 48rem) {
+		.char-dialog {
+			max-width: min(
+				64rem,
+				max(36rem, calc((100dvh - 11.5rem) * 16 / 9)),
+				calc(100vw - 3rem)
+			);
+		}
+	}
+
+	/* Open 3-circle constellation aligned to --content-max:
+	 * - Group 1 (main) stays in upper-right
+	 * - Group 2 left arrow aligns flush with CG Galleries on the left, shifted lower
+	 * - Group 3 right arrow aligns flush with OST Collections on the right, shifted lower
+	 */
+	@media (min-width: 52rem) {
+		.circle-ring {
+			width: clamp(15.5rem, 23vw, 22rem);
+			height: clamp(15.5rem, 23vw, 22rem);
+		}
+
+		.groups-constellation {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto auto;
+			column-gap: clamp(1.5rem, 4vw, 3.5rem);
+			row-gap: clamp(3rem, 6vw, 4.75rem);
+			align-items: start;
+		}
+
+		.group-carousel {
+			width: fit-content;
+		}
+
+		.group-carousel[data-group-slot='0'] {
+			grid-column: 2;
+			grid-row: 1;
+			justify-self: center;
+			margin-right: clamp(1rem, 4vw, 4rem);
+		}
+
+		.group-carousel[data-group-slot='1'] {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			justify-self: start;
+			align-self: center;
+			margin-top: clamp(3.25rem, 7vh, 5.5rem);
+		}
+
+		.group-carousel[data-group-slot='2'] {
+			grid-column: 2;
+			grid-row: 2;
+			justify-self: end;
+			margin-top: clamp(1.25rem, 3vh, 2.5rem);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.modal-decor-tl {
+			transform: scale(0.55);
+			transform-origin: top left;
+			top: -1.45rem;
+			left: -1.25rem;
+		}
+
+		.modal-decor-br {
+			transform: scale(0.65) scaleY(-1);
+			transform-origin: bottom right;
+			bottom: -0.95rem;
+			right: -0.85rem;
+		}
+	}
+
+	@media (max-width: 63.99rem) {
+		.characters-stage :global(.char-orn) {
+			opacity: 0.35;
+		}
+
+		.characters-stage :global(.orn-ul),
+		.characters-stage :global(.orn-mid) {
+			display: none;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.characters-stage :global(.char-orn) {
+			opacity: 0.85;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.char-dialog[open] .modal-card {
+			animation: none;
+		}
+
+		.circle-ring,
+		.char-sprite,
+		.modal-sheet-img,
+		.dot-pill,
+		.circle-arrow,
+		.modal-close {
+			transition: none;
+		}
+
+		.group-carousel[data-clickable='true'] .circle-ring:hover,
+		.group-carousel[data-clickable='true'] .circle-ring:focus-within,
+		.group-carousel[data-clickable='true'] .circle-ring:hover .char-sprite,
+		.group-carousel[data-clickable='true'] .circle-ring:focus-within .char-sprite {
+			transform: none;
+		}
+	}
+</style>

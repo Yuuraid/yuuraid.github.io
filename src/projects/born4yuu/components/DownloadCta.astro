@@ -1,0 +1,250 @@
+---
+import Ornament from './Ornament.astro';
+import { site } from '../data/site';
+import { pickText, t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isDriveExternal = site.links.downloadDrive.startsWith('http');
+---
+
+<section class="cta-section" id="download" aria-labelledby="download-heading">
+	<div class="cta-stage">
+		<Ornament variant="gear1" size={68} rotate={-14} class="cta-orn orn-tr" />
+		<Ornament variant="petal2" size={42} rotate={22} class="cta-orn orn-bl" />
+		<Ornament variant="sakura2" size={88} rotate={-10} class="cta-orn orn-tl" />
+		<Ornament variant="petal1" size={38} rotate={16} class="cta-orn orn-br" />
+
+		<div class="cta-inner">
+			<div class="cta-split">
+				<div class="cta-copy">
+					<h2 id="download-heading" class="cta-heading">
+						{t(lang, 'ctaHeading')}
+					</h2>
+
+					<div class="cta-specs">
+						<span class="spec-pill">{site.release.sizeLabel}</span>
+						{
+							site.release.platforms.map((platform) => (
+								<span class="spec-pill">{platform}</span>
+							))
+						}
+					</div>
+
+					{
+						site.release.installNote && (
+							<p class="cta-note">{pickText(site.release.installNote, lang)}</p>
+						)
+					}
+					{
+						site.release.dedication && (
+							<p class="cta-dedication">{pickText(site.release.dedication, lang)}</p>
+						)
+					}
+				</div>
+
+				<div class="cta-actions">
+					<a
+						class="cta-btn"
+						href={site.links.downloadDrive}
+						target={isDriveExternal ? '_blank' : undefined}
+						rel={isDriveExternal ? 'noopener noreferrer' : undefined}
+						aria-label={t(lang, 'ctaDownloadDrive')}
+					>
+						{t(lang, 'downloadCta')}
+					</a>
+
+					{
+						site.links.downloadItch && (
+							<a
+								class="cta-btn-secondary"
+								href={site.links.downloadItch}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{t(lang, 'ctaDownloadItch')}
+							</a>
+						)
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta-section {
+		position: relative;
+		padding: clamp(4.5rem, 9vh, 6.5rem) 1.5rem clamp(5.5rem, 11vh, 8rem);
+		overflow: hidden;
+	}
+
+	.cta-stage {
+		position: relative;
+		max-width: var(--shell-max);
+		margin: 0 auto;
+	}
+
+	.cta-inner {
+		position: relative;
+		z-index: 1;
+		max-width: var(--content-max);
+		margin: 0 auto;
+	}
+
+	.cta-split {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.cta-copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.95rem;
+	}
+
+	.cta-heading {
+		margin: 0;
+		font-size: clamp(2.4rem, 4.8vw, 3.4rem);
+		letter-spacing: 0.03em;
+	}
+
+	.cta-specs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+	}
+
+	.spec-pill {
+		padding: 0.28rem 0.9rem;
+		border-radius: var(--radius-pill);
+		background-color: var(--bg-surface-elevated);
+		border: 1px solid var(--border-subtle);
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--text-on-section);
+	}
+
+	.cta-note,
+	.cta-dedication {
+		margin: 0;
+		max-width: 48ch;
+		font-size: 1rem;
+		color: var(--text-on-section-muted);
+	}
+
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.cta-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.15rem 3.25rem;
+		border-radius: 0.65rem;
+		background-color: var(--cta-bg);
+		color: var(--cta-text);
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		font-weight: 700;
+		text-decoration: none;
+		box-shadow: 0 0 28px var(--cta-glow);
+		transition: transform 160ms ease, filter 160ms ease;
+	}
+
+	.cta-btn:hover,
+	.cta-btn:focus-visible {
+		filter: brightness(1.06);
+		transform: translateY(-2px);
+	}
+
+	.cta-btn-secondary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.05rem 2rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--border-subtle);
+		background-color: var(--bg-surface-elevated);
+		color: var(--text-on-section);
+		font-family: var(--font-display);
+		font-size: 1.15rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: border-color 160ms ease, background-color 160ms ease;
+	}
+
+	.cta-btn-secondary:hover,
+	.cta-btn-secondary:focus-visible {
+		border-color: var(--text-accent);
+		background-color: color-mix(in srgb, currentColor 12%, transparent);
+	}
+
+	.cta-stage :global(.cta-orn) {
+		position: absolute;
+		z-index: 0;
+		opacity: 0.55;
+	}
+
+	.cta-stage :global(.orn-tl) {
+		top: -0.75rem;
+		left: 1%;
+	}
+
+	.cta-stage :global(.orn-bl) {
+		bottom: -0.5rem;
+		left: 2.5%;
+	}
+
+	.cta-stage :global(.orn-tr) {
+		top: -0.5rem;
+		right: 1.5%;
+	}
+
+	.cta-stage :global(.orn-br) {
+		bottom: -0.5rem;
+		right: 2%;
+	}
+
+	@media (min-width: 48rem) {
+		.cta-split {
+			flex-direction: row;
+			align-items: center;
+		}
+	}
+
+	@media (max-width: 63.99rem) {
+		.cta-stage :global(.cta-orn) {
+			opacity: 0.35;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.cta-stage :global(.cta-orn) {
+			opacity: 0.85;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cta-btn,
+		.cta-btn-secondary {
+			transition: none;
+		}
+
+		.cta-btn:hover,
+		.cta-btn:focus-visible {
+			transform: none;
+		}
+	}
+</style>
