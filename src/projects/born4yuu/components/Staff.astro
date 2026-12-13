@@ -12,11 +12,14 @@ const { lang } = Astro.props;
 
 <section class="staff-section" id="staff" aria-labelledby="staff-heading">
 	<div class="staff-stage">
-		{/* Corner decor assets framing the ryokan timber board */}
-		<Ornament variant="sakura2" size={102} rotate={-16} class="staff-orn orn-tl" />
-		<Ornament variant="gear1" size={70} rotate={18} class="staff-orn orn-tr" />
-		<Ornament variant="gear2" size={62} rotate={-22} class="staff-orn orn-bl" />
-		<Ornament variant="sakura1" size={96} rotate={12} class="staff-orn orn-br" />
+		{/* Full-height asymmetric flank decor: bold gears (98px–168px) with sparse sakura/petal accents (6 total) */}
+		<Ornament variant="sakura2" size={116} rotate={-16} motion="none" class="staff-orn orn-l1" />
+		<Ornament variant="gear1" size={168} rotate={10} motion="spin-cw" duration={72} class="staff-orn orn-l2" />
+		<Ornament variant="petal2" size={42} rotate={22} motion="float" duration={10.5} delay={-5.4} class="staff-orn orn-l3" />
+
+		<Ornament variant="gear2" size={122} rotate={18} motion="spin-ccw" duration={52} class="staff-orn orn-r1" />
+		<Ornament variant="sakura1" size={86} rotate={-12} motion="sway" duration={8.5} delay={-3.2} class="staff-orn orn-r2" />
+		<Ornament variant="gear1" size={98} rotate={-20} motion="none" class="staff-orn orn-r3" />
 
 		<div class="staff-inner">
 			{/* Ryokan timber frame: overhanging top/bottom beams + solid vertical wood pillars + brass joinery pins */}
@@ -372,24 +375,34 @@ const { lang } = Astro.props;
 		opacity: 0.55;
 	}
 
-	.staff-stage :global(.orn-tl) {
-		top: -0.75rem;
-		left: 1.5%;
+	.staff-stage :global(.orn-l1) {
+		top: 1%;
+		left: 0.5%;
 	}
 
-	.staff-stage :global(.orn-tr) {
-		top: 0.5rem;
-		right: 2%;
+	.staff-stage :global(.orn-l2) {
+		top: 44%;
+		left: -1%;
 	}
 
-	.staff-stage :global(.orn-bl) {
-		bottom: -0.5rem;
+	.staff-stage :global(.orn-l3) {
+		top: 82%;
 		left: 2.5%;
 	}
 
-	.staff-stage :global(.orn-br) {
-		bottom: -0.75rem;
-		right: 1.5%;
+	.staff-stage :global(.orn-r1) {
+		top: 10%;
+		right: 0.5%;
+	}
+
+	.staff-stage :global(.orn-r2) {
+		top: 56%;
+		right: 1%;
+	}
+
+	.staff-stage :global(.orn-r3) {
+		bottom: 2%;
+		right: 0.5%;
 	}
 
 	@media (min-width: 40rem) {
@@ -420,6 +433,8 @@ const { lang } = Astro.props;
 
 	@media (max-width: 63.99rem) {
 		.staff-stage :global(.staff-orn) {
+			width: calc(var(--orn-size) * 0.72);
+			height: calc(var(--orn-size) * 0.72);
 			opacity: 0.35;
 		}
 	}

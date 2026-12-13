@@ -35,11 +35,9 @@ const formatCount = (idx: number) =>
 	aria-labelledby="gallery-heading"
 >
 	<div class="gallery-stage">
-		{/* Spread decor assets in outer left/right margins (4 total) */}
-		<Ornament variant="petal1" size={40} rotate={-24} class="gal-orn orn-tl" />
-		<Ornament variant="sakura2" size={92} rotate={10} class="gal-orn orn-bl" />
-		<Ornament variant="gear2" size={58} rotate={-16} class="gal-orn orn-tr" />
-		<Ornament variant="petal2" size={38} rotate={20} class="gal-orn orn-br" />
+		{/* De-stacked mid-band anchors: swaying sakura lower-left + bold gear mid-right */}
+		<Ornament variant="sakura2" size={112} rotate={10} motion="sway" duration={9} delay={-2.1} class="gal-orn orn-bl" />
+		<Ornament variant="gear2" size={132} rotate={-16} motion="spin-ccw" duration={58} class="gal-orn orn-mr" />
 
 		<div class="gallery-inner">
 			{/* Asymmetric split matching sketch: clean heading + caption on left, 16:9 CG viewer + 5-slot rail on right */}
@@ -1029,24 +1027,14 @@ const formatCount = (idx: number) =>
 		opacity: 0.55;
 	}
 
-	.gallery-stage :global(.orn-tl) {
-		top: -0.5rem;
+	.gallery-stage :global(.orn-bl) {
+		bottom: 10%;
 		left: 1%;
 	}
 
-	.gallery-stage :global(.orn-bl) {
-		bottom: -0.75rem;
-		left: 2%;
-	}
-
-	.gallery-stage :global(.orn-tr) {
-		top: 0.5rem;
-		right: 1.5%;
-	}
-
-	.gallery-stage :global(.orn-br) {
-		bottom: 0;
-		right: 2.5%;
+	.gallery-stage :global(.orn-mr) {
+		top: 26%;
+		right: 0.5%;
 	}
 
 	@media (min-width: 32rem) {
@@ -1100,6 +1088,8 @@ const formatCount = (idx: number) =>
 
 	@media (max-width: 63.99rem) {
 		.gallery-stage :global(.gal-orn) {
+			width: calc(var(--orn-size) * 0.72);
+			height: calc(var(--orn-size) * 0.72);
 			opacity: 0.35;
 		}
 	}

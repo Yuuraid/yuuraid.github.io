@@ -51,16 +51,13 @@ const detailLookup = Object.fromEntries(
 	aria-labelledby="characters-heading"
 >
 	<div class="characters-stage">
-		{/* Spread decor assets across outer and open constellation pockets (8 total) */}
-		<Ornament variant="sakura1" size={84} rotate={-12} class="char-orn orn-tl" />
-		<Ornament variant="gear2" size={66} rotate={20} class="char-orn orn-ul" />
-		<Ornament variant="petal1" size={44} rotate={-26} class="char-orn orn-ml" />
-		<Ornament variant="sakura2" size={102} rotate={12} class="char-orn orn-bl" />
+		{/* Sparse sakura/petals paired with bold gears across open constellation pockets (5 total) */}
+		<Ornament variant="sakura1" size={106} rotate={-12} motion="none" class="char-orn orn-tl" />
+		<Ornament variant="gear2" size={148} rotate={20} motion="spin-ccw" duration={56} class="char-orn orn-ul" />
+		<Ornament variant="petal2" size={44} rotate={14} motion="float" duration={11} delay={-2.6} class="char-orn orn-bl" />
 
-		<Ornament variant="petal2" size={44} rotate={18} class="char-orn orn-tr" />
-		<Ornament variant="gear1" size={68} rotate={-18} class="char-orn orn-mr" />
-		<Ornament variant="petal1" size={40} rotate={34} class="char-orn orn-mid" />
-		<Ornament variant="sakura1" size={92} rotate={-14} class="char-orn orn-br" />
+		<Ornament variant="gear1" size={116} rotate={-18} motion="none" class="char-orn orn-mr" />
+		<Ornament variant="petal1" size={32} rotate={34} motion="float" duration={9} delay={-5.8} class="char-orn orn-mid" />
 
 		<div class="characters-inner">
 			<header class="characters-header">
@@ -261,14 +258,14 @@ const detailLookup = Object.fromEntries(
 
 			{/* Full landscape (16:9) character showcase image inside decorative border frame */}
 			<div class="modal-sheet-frame">
-				{/* Image-border corner decor: 2x gear1 + gear2 + sakura1 at top-left, flipped sakura2 at bottom-right */}
+				{/* Image-border corner decor: interlocked counter-rotating gears + swaying sakura1 top-left, calm still sakura2 bottom-right */}
 				<div class="modal-decor-tl" aria-hidden="true">
-					<Ornament variant="gear1" size={112} rotate={-14} class="mdec-gear1" />
-					<Ornament variant="gear2" size={74} rotate={22} class="mdec-gear2" />
-					<Ornament variant="sakura1" size={106} rotate={-10} class="mdec-sakura1" />
+					<Ornament variant="gear1" size={112} rotate={-14} motion="spin-cw" duration={44} class="mdec-gear1" />
+					<Ornament variant="gear2" size={74} rotate={22} motion="spin-ccw" duration={29} class="mdec-gear2" />
+					<Ornament variant="sakura1" size={106} rotate={-10} motion="sway" duration={8} delay={-2} class="mdec-sakura1" />
 				</div>
 				<div class="modal-decor-br" aria-hidden="true">
-					<Ornament variant="sakura2" size={78} rotate={64} class="mdec-sakura2" />
+					<Ornament variant="sakura2" size={78} rotate={64} motion="none" class="mdec-sakura2" />
 				</div>
 
 				<span class="frame-corner corner-tl" aria-hidden="true"></span>
@@ -1031,43 +1028,28 @@ const detailLookup = Object.fromEntries(
 	}
 
 	.characters-stage :global(.orn-tl) {
-		top: 0;
+		top: 1%;
 		left: 1.5%;
 	}
 
 	.characters-stage :global(.orn-ul) {
-		top: 17%;
-		left: 16%;
-	}
-
-	.characters-stage :global(.orn-ml) {
-		top: 52%;
-		left: 1%;
+		top: 14%;
+		left: 13%;
 	}
 
 	.characters-stage :global(.orn-bl) {
-		bottom: 4%;
+		bottom: 8%;
 		left: 8%;
 	}
 
-	.characters-stage :global(.orn-tr) {
-		top: 1.5rem;
-		right: 2%;
-	}
-
 	.characters-stage :global(.orn-mr) {
-		top: 46%;
-		right: 1.5%;
+		top: 40%;
+		right: 1%;
 	}
 
 	.characters-stage :global(.orn-mid) {
-		top: 48%;
-		left: 47%;
-	}
-
-	.characters-stage :global(.orn-br) {
-		bottom: -0.75rem;
-		right: 1.5%;
+		top: 49%;
+		left: 46%;
 	}
 
 	/* Larger desktop modal, capped proportionally by viewport height so the 16:9 sheet stays unclipped */
@@ -1145,6 +1127,8 @@ const detailLookup = Object.fromEntries(
 
 	@media (max-width: 63.99rem) {
 		.characters-stage :global(.char-orn) {
+			width: calc(var(--orn-size) * 0.72);
+			height: calc(var(--orn-size) * 0.72);
 			opacity: 0.35;
 		}
 

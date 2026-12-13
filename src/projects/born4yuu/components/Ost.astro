@@ -29,11 +29,9 @@ const formatCount = (idx: number) =>
 
 <section class="ost-section" id="ost" aria-labelledby="ost-heading">
 	<div class="ost-stage">
-		{/* Spread decor assets in outer margins */}
-		<Ornament variant="petal2" size={42} rotate={-22} class="ost-orn orn-tl" />
-		<Ornament variant="gear1" size={60} rotate={14} class="ost-orn orn-bl" />
-		<Ornament variant="sakura1" size={92} rotate={12} class="ost-orn orn-tr" />
-		<Ornament variant="petal1" size={44} rotate={-18} class="ost-orn orn-br" />
+		{/* Asymmetric mid-band anchors: large still gear mid-left + swaying sakura upper-right */}
+		<Ornament variant="gear1" size={156} rotate={14} motion="none" class="ost-orn orn-ml" />
+		<Ornament variant="sakura1" size={100} rotate={12} motion="sway" duration={8.5} delay={-4.6} class="ost-orn orn-tr" />
 
 		<div class="ost-inner">
 			{/* Asymmetric split matching sketch: square cover card + arrows on left, heading + tracklist on right */}
@@ -811,24 +809,14 @@ const formatCount = (idx: number) =>
 		opacity: 0.55;
 	}
 
-	.ost-stage :global(.orn-tl) {
-		top: 0;
-		left: 1.5%;
-	}
-
-	.ost-stage :global(.orn-bl) {
-		bottom: -0.5rem;
-		left: 2%;
+	.ost-stage :global(.orn-ml) {
+		top: 38%;
+		left: -0.5%;
 	}
 
 	.ost-stage :global(.orn-tr) {
-		top: -0.5rem;
+		top: 10%;
 		right: 1.5%;
-	}
-
-	.ost-stage :global(.orn-br) {
-		bottom: 0;
-		right: 2.5%;
 	}
 
 	@media (min-width: 52rem) {
@@ -848,6 +836,8 @@ const formatCount = (idx: number) =>
 
 	@media (max-width: 63.99rem) {
 		.ost-stage :global(.ost-orn) {
+			width: calc(var(--orn-size) * 0.72);
+			height: calc(var(--orn-size) * 0.72);
 			opacity: 0.35;
 		}
 	}

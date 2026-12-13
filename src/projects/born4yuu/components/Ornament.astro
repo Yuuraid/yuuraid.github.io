@@ -7,15 +7,41 @@ export type DecorVariant =
 	| 'sakura1'
 	| 'sakura2';
 
+export type DecorMotion = 'none' | 'spin-cw' | 'spin-ccw' | 'sway' | 'float';
+
 interface Props {
 	variant?: DecorVariant;
 	size?: number;
 	rotate?: number;
+	motion?: DecorMotion;
+	/** Cycle duration in seconds; falls back to a calm default per motion type. */
+	duration?: number;
+	/** Negative delay in seconds to stagger nearby animated ornaments out of phase. */
+	delay?: number;
 	class?: string;
 }
 
-const { variant = 'petal1', size = 56, rotate = 0, class: className = '' } = Astro.props;
+const defaultDurations: Record<DecorMotion, number> = {
+	none: 0,
+	'spin-cw': 42,
+	'spin-ccw': 32,
+	sway: 8.5,
+	float: 10,
+};
+
+const {
+	variant = 'petal1',
+	size = 56,
+	rotate = 0,
+	motion = 'none',
+	duration,
+	delay = 0,
+	class: className = '',
+} = Astro.props;
+
 const src = `/projects/born4yuu/media/decor/${variant}.webp`;
+const resolvedDuration = duration ?? defaultDurations[motion];
+const motionClass = motion !== 'none' ? `motion-${motion}` : '';
 ---
 
 <img
@@ -26,8 +52,8 @@ const src = `/projects/born4yuu/media/decor/${variant}.webp`;
 	loading="lazy"
 	decoding="async"
 	aria-hidden="true"
-	class:list={['ornament-asset', className]}
-	style={`--orn-size: ${size}px; --orn-rotate: ${rotate}deg;`}
+	class:list={['ornament-asset', motionClass, className]}
+	style={`--orn-size: ${size}px; --orn-rotate: ${rotate}deg; --orn-duration: ${resolvedDuration}s; --orn-delay: ${delay}s;`}
 />
 
 <style>
@@ -40,5 +66,75 @@ const src = `/projects/born4yuu/media/decor/${variant}.webp`;
 		user-select: none;
 		transform: rotate(var(--orn-rotate));
 		filter: drop-shadow(0 6px 14px rgba(24, 14, 22, 0.22));
+	}
+
+	.motion-spin-cw {
+		animation: orn-spin-cw var(--orn-duration) linear var(--orn-delay) infinite;
+	}
+
+	.motion-spin-ccw {
+		animation: orn-spin-ccw var(--orn-duration) linear var(--orn-delay) infinite;
+	}
+
+	.motion-sway {
+		transform-origin: 35% 75%;
+		animation: orn-sway var(--orn-duration) ease-in-out var(--orn-delay) infinite alternate;
+	}
+
+	.motion-float {
+		animation: orn-float var(--orn-duration) ease-in-out var(--orn-delay) infinite;
+	}
+
+	@keyframes orn-spin-cw {
+		from {
+			transform: rotate(var(--orn-rotate));
+		}
+		to {
+			transform: rotate(calc(var(--orn-rotate) + 360deg));
+		}
+	}
+
+	@keyframes orn-spin-ccw {
+		from {
+			transform: rotate(var(--orn-rotate));
+		}
+		to {
+			transform: rotate(calc(var(--orn-rotate) - 360deg));
+		}
+	}
+
+	@keyframes orn-sway {
+		from {
+			transform: translate3d(0, 0, 0) rotate(calc(var(--orn-rotate) - 3.5deg));
+		}
+		to {
+			transform: translate3d(3px, -5px, 0) rotate(calc(var(--orn-rotate) + 4deg));
+		}
+	}
+
+	@keyframes orn-float {
+		0%,
+		100% {
+			transform: translate3d(0, 0, 0) rotate(var(--orn-rotate));
+		}
+		33% {
+			transform: translate3d(7px, -9px, 0) rotate(calc(var(--orn-rotate) + 10deg));
+		}
+		66% {
+			transform: translate3d(-6px, -4px, 0) rotate(calc(var(--orn-rotate) - 8deg));
+		}
+	}
+
+	/* Keep mobile GPU compositing light by skipping drop-shadow on small viewports */
+	@media (max-width: 47.99rem) {
+		.ornament-asset {
+			filter: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ornament-asset {
+			animation: none !important;
+		}
 	}
 </style>

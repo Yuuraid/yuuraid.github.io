@@ -14,17 +14,14 @@ const paragraphs = story.paragraphs[lang] ?? story.paragraphs.en;
 
 <section class="story-section" id="story" aria-labelledby="story-heading">
 	<div class="story-frame">
-		{/* Left flank decor assets (4 spread markers) */}
-		<Ornament variant="petal1" size={44} rotate={-18} class="orn orn-l1" />
-		<Ornament variant="gear1" size={56} rotate={12} class="orn orn-l2" />
-		<Ornament variant="sakura2" size={104} rotate={-12} class="orn orn-l3" />
-		<Ornament variant="petal2" size={38} rotate={24} class="orn orn-l4" />
+		{/* Left flank: bold rotating gear + still sakura anchor */}
+		<Ornament variant="gear1" size={138} rotate={12} motion="spin-cw" duration={62} class="orn orn-l1" />
+		<Ornament variant="sakura2" size={118} rotate={-12} motion="none" class="orn orn-l2" />
 
-		{/* Right flank decor assets (4 spread markers) */}
-		<Ornament variant="sakura1" size={88} rotate={14} class="orn orn-r1" />
-		<Ornament variant="petal2" size={36} rotate={-28} class="orn orn-r2" />
-		<Ornament variant="gear2" size={62} rotate={-15} class="orn orn-r3" />
-		<Ornament variant="sakura1" size={96} rotate={-10} class="orn orn-r4" />
+		{/* Right flank: floating petal + large still gear + swaying sakura */}
+		<Ornament variant="petal1" size={34} rotate={-20} motion="float" duration={9.5} delay={-1.8} class="orn orn-r1" />
+		<Ornament variant="gear2" size={104} rotate={-15} motion="none" class="orn orn-r2" />
+		<Ornament variant="sakura1" size={96} rotate={-10} motion="sway" duration={9} delay={-4.5} class="orn orn-r3" />
 
 		<div class="story-content">
 			<h2 id="story-heading" class="story-heading">{heading}</h2>
@@ -99,54 +96,36 @@ const paragraphs = story.paragraphs[lang] ?? story.paragraphs.en;
 
 	/* Left flank */
 	.story-frame :global(.orn-l1) {
-		top: 0.5rem;
+		top: 16%;
 		left: 2%;
 	}
 
 	.story-frame :global(.orn-l2) {
-		top: 34%;
-		left: 8%;
-	}
-
-	.story-frame :global(.orn-l3) {
 		bottom: 14%;
 		left: 1%;
 	}
 
-	.story-frame :global(.orn-l4) {
-		bottom: -0.75rem;
-		left: 14%;
-	}
-
 	/* Right flank */
 	.story-frame :global(.orn-r1) {
-		top: 0;
-		right: 3%;
+		top: 6%;
+		right: 6%;
 	}
 
 	.story-frame :global(.orn-r2) {
-		top: 28%;
-		right: 12%;
+		top: 38%;
+		right: 4%;
 	}
 
 	.story-frame :global(.orn-r3) {
-		bottom: 30%;
-		right: 2%;
-	}
-
-	.story-frame :global(.orn-r4) {
-		bottom: -0.75rem;
-		right: 8%;
+		bottom: 8%;
+		right: 1.5%;
 	}
 
 	@media (max-width: 63.99rem) {
 		.story-frame :global(.orn) {
+			width: calc(var(--orn-size) * 0.72);
+			height: calc(var(--orn-size) * 0.72);
 			opacity: 0.35;
-		}
-
-		.story-frame :global(.orn-l2),
-		.story-frame :global(.orn-r2) {
-			display: none;
 		}
 	}
 
