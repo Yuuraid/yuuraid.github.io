@@ -8,6 +8,7 @@
 ├── public/
 │   ├── assets/icon.png            # Shared org icon
 │   ├── projects/born4yuu/media/   # Pre-optimized WebP/JPG/PNG media for Born4Yuu
+│   ├── projects/pacyuu/           # Pac-Yuu Giveaway landing assets (sprites, logo, OG)
 │   └── socials/                   # Existing static /socials/ page
 ├── scripts/
 │   └── optimize-born4yuu-assets.py # Local media optimizer (reads git-ignored raw assets)
@@ -15,8 +16,10 @@
     ├── pages/
     │   ├── index.astro            # Root landing page (/)
     │   ├── 404.astro              # Fallback 404 page
-    │   └── projects/born4yuu/     # Born4Yuu routes (ID default + /en/)
-    └── projects/born4yuu/         # Born4Yuu components, data, i18n, styles, helpers
+    │   ├── projects/born4yuu/     # Born4Yuu routes (ID default + /en/)
+    │   └── projects/pacyuu/       # Pac-Yuu Giveaway routes (ID default + /en/)
+    ├── projects/born4yuu/         # Born4Yuu components, data, i18n, styles, helpers
+    └── projects/pacyuu/           # Pac-Yuu Giveaway components, data, i18n, styles
 ```
 
 ## Local Development

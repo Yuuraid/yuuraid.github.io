@@ -1,0 +1,33 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<footer class="site-footer panel">
+	<p class="footer-note">{t(lang, 'footerNote')}</p>
+	<div class="footer-links">
+		<a
+			class="px-btn px-btn-sm px-btn-primary"
+			href={site.gameUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			{t(lang, 'footerPlay')}
+		</a>
+		<a class="px-btn px-btn-sm" href={site.links.socials}>{t(lang, 'footerSocials')}</a>
+		<a
+			class="px-btn px-btn-sm"
+			href={site.links.x}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			{t(lang, 'footerX')}
+		</a>
+	</div>
+</footer>

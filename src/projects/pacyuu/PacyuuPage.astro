@@ -1,0 +1,121 @@
+---
+import '../pacyuu/styles/tokens.css';
+import '../pacyuu/styles/landing.css';
+import TopBar from '../pacyuu/components/TopBar.astro';
+import Hero from '../pacyuu/components/Hero.astro';
+import HowTo from '../pacyuu/components/HowTo.astro';
+import ScoreCard from '../pacyuu/components/ScoreCard.astro';
+import Claim from '../pacyuu/components/Claim.astro';
+import Footer from '../pacyuu/components/Footer.astro';
+import { site } from '../pacyuu/data/site';
+import { getPacyuuUrl, t, type Lang } from '../pacyuu/i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const origin = Astro.site ?? 'https://yuuraid.github.io';
+
+const canonicalUrl = new URL(getPacyuuUrl(lang), origin).href;
+const idUrl = new URL(getPacyuuUrl('id'), origin).href;
+const enUrl = new URL(getPacyuuUrl('en'), origin).href;
+const ogImageUrl = new URL(site.media.ogImage, origin).href;
+const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
+const ogAltLocale = lang === 'id' ? 'en_US' : 'id_ID';
+const description = (site.meta.description[lang] ?? site.meta.description.en).replace(
+	'{n}',
+	String(site.giveaway.qualifyTop)
+);
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{t(lang, 'pageTitle')}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#fe682b" />
+		<link rel="icon" type="image/png" href={site.media.favicon} />
+
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" hreflang="id" href={idUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="x-default" href={idUrl} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Yuuraid" />
+		<meta property="og:title" content={t(lang, 'pageTitle')} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content={String(site.media.ogImageWidth)} />
+		<meta property="og:image:height" content={String(site.media.ogImageHeight)} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={ogAltLocale} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={t(lang, 'pageTitle')} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap"
+		/>
+	</head>
+	<body id="top">
+		<a class="skip-link" href="#main-content">{t(lang, 'skipToContent')}</a>
+
+		<div class="app-shell">
+			<TopBar lang={lang} />
+
+			<main id="main-content" class="page-main">
+				<Hero lang={lang} />
+				<HowTo lang={lang} />
+				<ScoreCard lang={lang} />
+				<Claim lang={lang} />
+			</main>
+
+			<Footer lang={lang} />
+		</div>
+
+		<script>
+			const panel = document.querySelector<HTMLElement>('[data-countdown]');
+			const root = document.documentElement;
+			const deadline = panel ? Date.parse(panel.dataset.deadline ?? '') : Number.NaN;
+
+			const cell = (name: string) =>
+				panel?.querySelector<HTMLElement>(`[data-cd="${name}"]`) ?? null;
+			const cells = {
+				days: cell('days'),
+				hours: cell('hours'),
+				mins: cell('mins'),
+				secs: cell('secs'),
+			};
+			const pad = (value: number) => String(value).padStart(2, '0');
+
+			function render(): boolean {
+				const remaining = deadline - Date.now();
+				if (Number.isNaN(deadline) || remaining <= 0) {
+					root.dataset.giveaway = 'ended';
+					return false;
+				}
+				const total = Math.floor(remaining / 1000);
+				if (cells.days) cells.days.textContent = pad(Math.floor(total / 86400));
+				if (cells.hours) cells.hours.textContent = pad(Math.floor(total / 3600) % 24);
+				if (cells.mins) cells.mins.textContent = pad(Math.floor(total / 60) % 60);
+				if (cells.secs) cells.secs.textContent = pad(total % 60);
+				return true;
+			}
+
+			if (render()) {
+				const timer = window.setInterval(() => {
+					if (!render()) window.clearInterval(timer);
+				}, 1000);
+			}
+		</script>
+	</body>
+</html>

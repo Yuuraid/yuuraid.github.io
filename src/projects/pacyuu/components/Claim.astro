@@ -1,0 +1,63 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const vars = { n: site.giveaway.qualifyTop };
+
+const claimSteps = [
+	t(lang, 'claimStep1', vars),
+	t(lang, 'claimStep2', vars),
+	t(lang, 'claimStep3', vars),
+];
+
+const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="claim panel panel-ember" id="claim" aria-labelledby="claim-heading">
+	<h2 class="claim-title" id="claim-heading">{t(lang, 'claimTitle', vars)}</h2>
+	<p class="claim-intro">{t(lang, 'claimIntro', vars)}</p>
+
+	<ol class="claim-steps">
+		{
+			claimSteps.map((step, index) => (
+				<li class="claim-step">
+					<span class="step-badge" aria-hidden="true">
+						{stepNumber(index)}
+					</span>
+					<span>{step}</span>
+				</li>
+			))
+		}
+	</ol>
+
+	<p class="claim-prize-note">{t(lang, 'claimPrizeNote')}</p>
+
+	<div class="claim-actions">
+		<a
+			class="px-btn px-btn-primary"
+			href={site.links.x}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M18.9 1.2h3.7l-8.1 9.3L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.7-9.9L0 1.2h7.6l5.2 6.9 6.1-6.9z"
+				/>
+			</svg>
+			{t(lang, 'claimX')}
+		</a>
+		<a class="px-btn" href={site.links.discord} target="_blank" rel="noopener noreferrer">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.6a18.3 18.3 0 0 1 4.3 1.4 16.4 16.4 0 0 0-14.8 0A18.3 18.3 0 0 1 8.9 3.6L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9.3-.3 14.1.2 18.8a20 20 0 0 0 6 3l1.2-2a12.8 12.8 0 0 1-1.9-.9l.5-.4a14.3 14.3 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-1.9.9l1.2 2a20 20 0 0 0 6-3c.6-5.5-.9-10.2-3.5-14.4zM8 15.5c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"
+				/>
+			</svg>
+			{t(lang, 'claimDiscord')}
+		</a>
+	</div>
+</section>

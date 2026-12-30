@@ -1,0 +1,53 @@
+/*
+ * Galih Palette — Japanese Ryokan Cherry Blossom Night, shared with the Pac-Yuu game.
+ */
+:root {
+	/* Night */
+	--ink: #1a1328;
+	--night: #2b2147;
+	--dusk: #4a3d73;
+	--twilight: #7466a3;
+	/* Ryokan wood & lacquer */
+	--umber-deep: #2b1910;
+	--umber: #3a2418;
+	--wood-dark: #52331f;
+	--wood: #6b4328;
+	--oak-dark: #a06a3c;
+	--oak: #b98350;
+	--oxblood: #6e0c06;
+	/* Light & paper */
+	--lamplight: #ffd98a;
+	--lantern: #e8a94d;
+	--glow: #f3d836;
+	--paper: #f2e8cf;
+	--cream: #e5d396;
+	--brass: #b88a2e;
+	/* Cherry blossom */
+	--blossom: #f7c6d3;
+	--sakura: #f299bc;
+	--sakura-deep: #bd5683;
+	/* Accents */
+	--ember: #fe682b;
+	--copper: #da623d;
+	--rust: #b5390f;
+	--iron-dark: #332c30;
+	--iron: #51484a;
+	--gem-blue: #8fe0ff;
+
+	/* Semantic tokens (Ryokan theme, ember hero accent — same as the game's default) */
+	--panel-bg: var(--umber-deep);
+	--panel-inset: var(--umber);
+	--panel-border: var(--wood);
+	--panel-highlight: var(--oak-dark);
+	--theme-accent: var(--blossom);
+	--theme-note: var(--sakura);
+	--btn-bg: var(--wood-dark);
+	--btn-hover: var(--wood);
+	--btn-primary-bg: var(--rust);
+	--btn-primary-border: var(--ember);
+	--btn-primary-hover: var(--ember);
+
+	--font-px: 'Press Start 2P', 'DotGothic16', 'Courier New', monospace;
+	--font-body: 'DotGothic16', 'Press Start 2P', 'Courier New', monospace;
+	--shell-max: 1120px;
+}

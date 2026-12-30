@@ -1,0 +1,68 @@
+---
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const explainItems = [
+	{
+		label: t(lang, 'explainNameLabel'),
+		pill: t(lang, 'explainNamePill'),
+		body: t(lang, 'explainNameBody'),
+	},
+	{ label: t(lang, 'explainScoreLabel'), body: t(lang, 'explainScoreBody') },
+	{ label: t(lang, 'explainRankLabel'), body: t(lang, 'explainRankBody') },
+	{ label: t(lang, 'explainDateLabel'), body: t(lang, 'explainDateBody') },
+	{ label: t(lang, 'explainSaveLabel'), body: t(lang, 'explainSaveBody') },
+];
+---
+
+<section class="section" id="score-card" aria-labelledby="score-card-heading">
+	<div class="section-head">
+		<h2 class="section-title" id="score-card-heading">{t(lang, 'cardSectionTitle')}</h2>
+		<p class="section-sub">{t(lang, 'cardSectionSub')}</p>
+	</div>
+	<div class="card-layout">
+		<ul class="explain-list">
+			{
+				explainItems.map((item) => (
+					<li class="explain-item panel">
+						<div class="explain-head">
+							<span class="explain-label">{item.label}</span>
+							{item.pill && <span class="explain-pill">{item.pill}</span>}
+						</div>
+						<p class="explain-body">{item.body}</p>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="card-mock-wrap">
+			<div class="scorecard panel panel-ember" role="img" aria-label={t(lang, 'cardMockLabel')}>
+				<span class="card-kicker">{t(lang, 'cardMockKicker')}</span>
+				<p class="card-title">{t(lang, 'cardMockVerified')}</p>
+				<div class="card-name">{t(lang, 'cardMockName')}</div>
+				<div class="card-stats">
+					<div class="card-stat">
+						<span class="summary-label">{t(lang, 'explainScoreLabel')}</span>
+						<span class="card-score">{t(lang, 'cardMockScore')}</span>
+					</div>
+					<div class="card-stat">
+						<span class="summary-label">{t(lang, 'explainRankLabel')}</span>
+						<span class="card-rank-val">{t(lang, 'cardMockRank')}</span>
+					</div>
+					<div class="card-stat">
+						<span class="summary-label">LEVEL</span>
+						<span class="card-rank-val">{t(lang, 'cardMockLevel')}</span>
+					</div>
+				</div>
+				<p class="card-date">{t(lang, 'cardMockDate')}</p>
+				<p class="card-note">{t(lang, 'cardMockNote')}</p>
+			</div>
+			<p class="card-mock-caption">{t(lang, 'cardMockCaption')}</p>
+		</div>
+	</div>
+</section>

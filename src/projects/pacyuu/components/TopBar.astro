@@ -1,0 +1,31 @@
+---
+import { getAlternateLang, getPacyuuUrl, t, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const altLang = getAlternateLang(lang);
+const altUrl = getPacyuuUrl(altLang);
+---
+
+<header class="top-bar panel">
+	<a class="brand" href="#top">
+		<span class="brand-title">PACYUU</span>
+		<span class="mode-badge">{t(lang, 'brandBadge')}</span>
+	</a>
+	<div class="top-actions">
+		<a
+			class="px-btn px-btn-sm"
+			href={site.links.socials}
+			aria-label={t(lang, 'topSocialsLabel')}
+		>
+			{t(lang, 'topSocials')}
+		</a>
+		<a class="px-btn px-btn-sm" href={altUrl} aria-label={t(lang, 'langSwitchLabel')}>
+			{t(lang, 'langSwitchShort')}
+		</a>
+	</div>
+</header>

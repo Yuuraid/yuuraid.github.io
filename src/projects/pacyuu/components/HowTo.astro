@@ -1,0 +1,42 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const vars = { n: site.giveaway.qualifyTop };
+
+const steps = [
+	{ title: t(lang, 'step1Title'), body: t(lang, 'step1Body', vars) },
+	{ title: t(lang, 'step2Title'), body: t(lang, 'step2Body', vars) },
+	{ title: t(lang, 'step3Title'), body: t(lang, 'step3Body', vars) },
+	{ title: t(lang, 'step4Title'), body: t(lang, 'step4Body', vars) },
+];
+
+const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="section" id="how-to" aria-labelledby="how-to-heading">
+	<div class="section-head">
+		<h2 class="section-title" id="how-to-heading">{t(lang, 'howToTitle')}</h2>
+		<p class="section-sub">{t(lang, 'howToSub')}</p>
+	</div>
+	<ol class="steps">
+		{
+			steps.map((step, index) => (
+				<li class="step panel">
+					<div class="step-top">
+						<span class="step-badge" aria-hidden="true">
+							{stepNumber(index)}
+						</span>
+						<h3 class="step-title">{step.title}</h3>
+					</div>
+					<p class="step-body">{step.body}</p>
+				</li>
+			))
+		}
+	</ol>
+</section>

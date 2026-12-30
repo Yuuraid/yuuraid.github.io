@@ -1,0 +1,104 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import SpriteStrip from './SpriteStrip.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const vars = { n: site.giveaway.qualifyTop };
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+	<div class="hero-copy panel panel-bright">
+		<p class="hero-kicker">{t(lang, 'heroKicker')}</p>
+		<h1 class="hero-title" id="hero-heading">
+			<img
+				class="hero-logo"
+				src={site.media.logo}
+				alt="Pac-Yuu"
+				width="288"
+				height="76"
+				decoding="async"
+			/>
+		</h1>
+		<p class="hero-sub">{t(lang, 'heroSub')}</p>
+		<p class="hero-lead">{t(lang, 'heroLead', vars)}</p>
+
+		<div class="count-panel" data-countdown data-deadline={site.giveaway.deadlineIso}>
+			<div class="count-head when-live">
+				<span class="count-label">{t(lang, 'countLabel')}</span>
+				<span class="count-deadline">{t(lang, 'countDeadline')}</span>
+			</div>
+			<div class="count-grid when-live" aria-hidden="true">
+				<div class="count-cell">
+					<span class="count-val" data-cd="days">--</span>
+					<span class="count-unit">{t(lang, 'countUnitDays')}</span>
+				</div>
+				<div class="count-cell">
+					<span class="count-val" data-cd="hours">--</span>
+					<span class="count-unit">{t(lang, 'countUnitHours')}</span>
+				</div>
+				<div class="count-cell">
+					<span class="count-val" data-cd="mins">--</span>
+					<span class="count-unit">{t(lang, 'countUnitMins')}</span>
+				</div>
+				<div class="count-cell">
+					<span class="count-val" data-cd="secs">--</span>
+					<span class="count-unit">{t(lang, 'countUnitSecs')}</span>
+				</div>
+			</div>
+			<div class="ended-box when-ended" role="status">
+				<span class="ended-title">{t(lang, 'endedTitle')}</span>
+				<p>{t(lang, 'endedText')}</p>
+			</div>
+		</div>
+
+		<div class="cta-row">
+			<a
+				class="px-btn px-btn-primary px-btn-lg"
+				href={site.gameUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				{t(lang, 'ctaPlay')} <span aria-hidden="true">&gt;&gt;</span>
+			</a>
+			<a class="px-btn" href="#how-to">{t(lang, 'ctaHow')}</a>
+		</div>
+		<p class="cta-note when-live">{t(lang, 'ctaPlayNote')}</p>
+		<p class="cta-ended-note when-ended">{t(lang, 'ctaEndedNote')}</p>
+	</div>
+
+	<div class="hero-side">
+		<aside class="showcase panel">
+			<div class="showcase-frame">
+				<img
+					src={site.media.banner}
+					alt={t(lang, 'heroArtAlt')}
+					width="600"
+					height="315"
+					decoding="async"
+				/>
+			</div>
+			<div class="showcase-hud">
+				<div class="hud-cell hud-cell-wide">
+					<span class="hud-label">{t(lang, 'hudWinLabel')}</span>
+					<span class="hud-val">{t(lang, 'hudWinValue', vars)}</span>
+				</div>
+				<div class="hud-row">
+					<div class="hud-cell">
+						<span class="hud-label">{t(lang, 'hudDeadlineLabel')}</span>
+						<span class="hud-val">{t(lang, 'hudDeadlineValue')}</span>
+					</div>
+					<div class="hud-cell">
+						<span class="hud-label">{t(lang, 'hudEntryLabel')}</span>
+						<span class="hud-val">{t(lang, 'hudEntryValue')}</span>
+					</div>
+				</div>
+			</div>
+		</aside>
+		<SpriteStrip />
+	</div>
+</section>
