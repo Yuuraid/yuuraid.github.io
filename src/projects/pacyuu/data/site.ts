@@ -5,17 +5,16 @@ export const site = {
 	gameUrl: 'https://pac-yuu.netlify.app/',
 	giveaway: {
 		/**
-		 * How many top leaderboard players win at the deadline.
-		 * Single source of truth: every line of copy interpolates this value.
+		 * How many leaderboard players win at the deadline.
 		 */
-		qualifyTop: 5,
+		qualifyTop: 1,
 		/** 1 Jan 2027, 18:00 WIB (UTC+7) = 11:00 UTC */
 		deadlineIso: '2027-01-01T11:00:00Z',
 	},
 	meta: {
 		description: {
-			id: 'Pac-Yuu Giveaway: mainkan Pac-Yuu, cetak skor tertinggi, dan simpan High Score Card-mu. Top {n} di 1 Jan 2027, 18:00 WIB menang — klaim lewat DM X @YuuraidFanClub atau Discord @nanafi.',
-			en: 'The Pac-Yuu Giveaway: play Pac-Yuu, chase the highest score, and save your High Score Card. The Top {n} at 1 Jan 2027, 18:00 WIB win — claim via DM on X @YuuraidFanClub or Discord @nanafi.',
+			id: 'Pac-Yuu Giveaway: mainkan Pac-Yuu, cetak skor tertinggi, dan simpan High Score Card-mu. Skor tertinggi di 1 Jan 2027, 18:00 WIB menang — klaim lewat DM X @YuuraidFanClub atau Discord @nanafi.',
+			en: 'The Pac-Yuu Giveaway: play Pac-Yuu, chase the highest score, and save your High Score Card. The highest score at 1 Jan 2027, 18:00 WIB wins — claim via DM on X @YuuraidFanClub or Discord @nanafi.',
 		} satisfies LocalizedText,
 	},
 	media: {

@@ -23,10 +23,7 @@ const enUrl = new URL(getPacyuuUrl('en'), origin).href;
 const ogImageUrl = new URL(site.media.ogImage, origin).href;
 const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
 const ogAltLocale = lang === 'id' ? 'en_US' : 'id_ID';
-const description = (site.meta.description[lang] ?? site.meta.description.en).replace(
-	'{n}',
-	String(site.giveaway.qualifyTop)
-);
+const description = site.meta.description[lang] ?? site.meta.description.en;
 ---
 
 <!doctype html>

@@ -22,7 +22,7 @@ export const ui = {
 		heroKicker: 'PAC-YUU GIVEAWAY // 1 JAN 2027',
 		heroSub: '4 ROTATING MAPS // YOZAKURA RYOKAN & YOZAKURA KOUBOOU',
 		heroLead:
-			'A Yuuraid arcade Pac-Man. Yuura runs 4 rotating maps across Yozakura Ryokan & Yozakura Kouboou, munching YoYu while dodging Galih and the red panda gang. Chase a high score, submit your run, and save your High Score Card — the Top {n} at 1 Jan 2027, 18:00 WIB win.',
+			'A Yuuraid arcade Pac-Man. Yuura runs 4 rotating maps across Yozakura Ryokan & Yozakura Kouboou, munching YoYu while dodging Galih and the red panda gang. Chase a high score, submit your run, and save your High Score Card — the highest score at 1 Jan 2027, 18:00 WIB wins.',
 		heroArtAlt: 'Pac-Yuu banner: Yuura munching YoYu while Galih the red panda gives chase',
 		ctaPlay: 'START RUN',
 		ctaPlayNote: 'FREE · PLAYS IN YOUR BROWSER · OPENS IN A NEW TAB',
@@ -38,7 +38,7 @@ export const ui = {
 		endedText:
 			'The giveaway window is closed. Scores submitted after 1 Jan 2027, 18:00 WIB no longer count as winning scores. Watch X @YuuraidFanClub for the winner announcement.',
 		hudWinLabel: 'PRIZE',
-		hudWinValue: 'TOP {n}',
+		hudWinValue: 'TOP SCORE',
 		hudDeadlineLabel: 'DEADLINE',
 		hudDeadlineValue: '18:00 WIB',
 		hudEntryLabel: 'ENTRY',
@@ -56,7 +56,7 @@ export const ui = {
 			'Once your run is submitted, the game shows your VERIFIED High Score Card. Hit SAVE IMAGE and keep the PNG safe — it is your proof when claiming.',
 		step4Title: 'WAIT FOR THE ANNOUNCEMENT',
 		step4Body:
-			'Follow X @YuuraidFanClub. Winners are announced there after the event ends. If your name is on the list, claim your prize by DM.',
+			'Follow X @YuuraidFanClub. The winner is announced there after the event ends. If it is you, claim your prize by DM.',
 		cardSectionTitle: 'MEET YOUR HIGH SCORE CARD',
 		cardSectionSub: 'WHAT TO KEEP AND WHAT TO SHOW WHEN CLAIMING',
 		cardMockLabel: 'Example High Score Card from Pac-Yuu',
@@ -83,13 +83,13 @@ export const ui = {
 		explainSaveLabel: 'SAVE IMAGE',
 		explainSaveBody:
 			'The in-game button that downloads the card as a PNG. This is the file you send when claiming.',
-		claimTitle: 'TOP {n} AT THE DEADLINE WIN',
+		claimTitle: 'TOP SCORE AT THE DEADLINE WINS',
 		claimIntro:
-			'When the countdown hits zero on 1 Jan 2027, 18:00 WIB, the Top {n} players on the verified leaderboard win. Scores submitted after that time do not count — even if they land in the Top {n}.',
+			'When the countdown hits zero on 1 Jan 2027, 18:00 WIB, the player with the highest score on the verified leaderboard wins. Scores submitted after that time do not count — even if they would have topped the leaderboard.',
 		claimPrizeNote:
-			'The winner list and prize details are announced on X @YuuraidFanClub after the event ends.',
+			'The winner and prize details are announced on X @YuuraidFanClub after the event ends.',
 		claimStep1: 'Check the announcement on X @YuuraidFanClub after 1 Jan 2027, 18:00 WIB.',
-		claimStep2: 'If you made the Top {n}, DM us on X or Discord.',
+		claimStep2: 'If you hold the top score, DM us on X or Discord.',
 		claimStep3:
 			'Attach your High Score Card image — the public key (#TAG) must be visible on the card.',
 		claimX: 'X @YuuraidFanClub',
@@ -110,7 +110,7 @@ export const ui = {
 		heroKicker: 'PAC-YUU GIVEAWAY // 1 JAN 2027',
 		heroSub: '4 ROTATING MAPS // YOZAKURA RYOKAN & YOZAKURA KOUBOOU',
 		heroLead:
-			'Arcade Pac-Man ala Yuuraid. Yuura lari di 4 peta bergilir Yozakura Ryokan & Yozakura Kouboou, melahap YoYu sambil kabur dari Galih dan geng red panda. Cetak skor, submit run-mu, dan simpan High Score Card — Top {n} di 1 Jan 2027, 18:00 WIB menang.',
+			'Arcade Pac-Man ala Yuuraid. Yuura lari di 4 peta bergilir Yozakura Ryokan & Yozakura Kouboou, melahap YoYu sambil kabur dari Galih dan geng red panda. Cetak skor, submit run-mu, dan simpan High Score Card — skor tertinggi di 1 Jan 2027, 18:00 WIB menang.',
 		heroArtAlt: 'Banner Pac-Yuu: Yuura melahap YoYu sementara Galih si red panda mengejar',
 		ctaPlay: 'START RUN',
 		ctaPlayNote: 'GRATIS · LANGSUNG DI BROWSER · BUKA TAB BARU',
@@ -126,7 +126,7 @@ export const ui = {
 		endedText:
 			'Periode giveaway sudah ditutup. Skor yang masuk setelah 1 Jan 2027, 18:00 WIB tidak dihitung sebagai pemenang. Cek pengumuman pemenang di X @YuuraidFanClub.',
 		hudWinLabel: 'HADIAH',
-		hudWinValue: 'TOP {n}',
+		hudWinValue: 'SKOR TERTINGGI',
 		hudDeadlineLabel: 'DEADLINE',
 		hudDeadlineValue: '18:00 WIB',
 		hudEntryLabel: 'IKUT',
@@ -144,7 +144,7 @@ export const ui = {
 			'Begitu run ter-submit, game menampilkan High Score Card bertanda VERIFIED. Tekan SAVE IMAGE dan simpan PNG-nya baik-baik — kartu itu bukti klaim hadiahmu.',
 		step4Title: 'TUNGGU PENGUMUMAN',
 		step4Body:
-			'Pantau X @YuuraidFanClub. Pengumuman pemenang keluar setelah event berakhir. Kalau namamu ada di daftar, klaim hadiahnya lewat DM.',
+			'Pantau X @YuuraidFanClub. Pemenang diumumkan setelah event berakhir. Kalau kamu pemenangnya, klaim hadiahnya lewat DM.',
 		cardSectionTitle: 'KENALI HIGH SCORE CARD',
 		cardSectionSub: 'INI YANG HARUS KAMU SIMPAN DAN TUNJUKKAN SAAT KLAIM',
 		cardMockLabel: 'Contoh High Score Card dari Pac-Yuu',
@@ -171,13 +171,13 @@ export const ui = {
 		explainSaveLabel: 'SAVE IMAGE',
 		explainSaveBody:
 			'Tombol di game yang mengunduh kartu sebagai PNG. File inilah yang kamu kirim saat klaim.',
-		claimTitle: 'TOP {n} SAAT DEADLINE MENANG',
+		claimTitle: 'SKOR TERTINGGI SAAT DEADLINE MENANG',
 		claimIntro:
-			'Pas countdown habis di 1 Jan 2027, 18:00 WIB, {n} pemain teratas di leaderboard terverifikasi menang. Skor yang masuk setelah waktu itu nggak dihitung — walaupun posisinya masuk Top {n}.',
+			'Pas countdown habis di 1 Jan 2027, 18:00 WIB, pemain dengan skor tertinggi di leaderboard terverifikasi menang. Skor yang masuk setelah waktu itu nggak dihitung — walaupun akhirnya jadi skor tertinggi.',
 		claimPrizeNote:
-			'Daftar pemenang dan info hadiah diumumkan di X @YuuraidFanClub setelah event berakhir.',
+			'Pemenang dan info hadiah diumumkan di X @YuuraidFanClub setelah event berakhir.',
 		claimStep1: 'Cek pengumuman di X @YuuraidFanClub setelah 1 Jan 2027, 18:00 WIB.',
-		claimStep2: 'Kalau kamu masuk Top {n}, DM kami di X atau Discord.',
+		claimStep2: 'Kalau skormu yang tertinggi, DM kami di X atau Discord.',
 		claimStep3:
 			'Lampirkan gambar High Score Card-mu — public key (#TAG) wajib terlihat di kartu.',
 		claimX: 'X @YuuraidFanClub',
